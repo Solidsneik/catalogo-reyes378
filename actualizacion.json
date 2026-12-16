@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-brisas-estrenos",
+ "version": "2026-12-16-estrenos-7dias",
  "adiciones": [
   [
    "Series",
@@ -22,14 +22,14 @@
     "Flora Martínez",
     "Jason Day",
     "Consuelo Luzardo"
-   ]
+   ],
+   "2026-12-16"
   ]
  ],
  "config": {
   "subgenerosSolo": [
    "Series",
    "Películas"
-  ],
-  "estrenosDesde": 2025
+  ]
  }
 }
