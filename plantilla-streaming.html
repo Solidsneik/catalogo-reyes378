@@ -103,11 +103,33 @@ function verGuia(){box.innerHTML='<div class="dc guia"><h2>📖 Guía de uso</h2
 +'<li><b>Home / Regresar:</b> vuelve al inicio o a la pantalla anterior.</li>'
 +'<li><b>🟢 / 🔴:</b> bombillo de abierto o cerrado, lunes a sábado de 10:00 a.m. a 5:00 p.m.</li>'
 +'<li><b>🎨 Temas:</b> toca para cambiar entre oscuro, claro, verde, rojo, dorado y morado; queda guardado.</li>'
-+'<li><b>↻ Actualizar:</b> con internet baja las fichas nuevas. Sin internet ves todo el catálogo ya cargado.</li></ul>'
++'<li><b>↻ Actualizar:</b> con internet baja las fichas nuevas. Sin internet ves todo el catálogo ya cargado.</li>'
++'<li><b>Contador anónimo:</b> con internet la app avisa solo «estoy aquí» con un código al azar guardado en tu teléfono, sin nombre, sin número y sin contactos, para saber cuántos usan el catálogo.</li></ul>'
 +'<button class="act" onclick="modal.style.display=\'none\'">Cerrar</button></div>';modal.style.display='block';modal.scrollTop=0}
 function estadoLocal(){let d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;let abierto=dia>=1&&dia<=6&&h>=10&&h<17;
 document.getElementById('estadoLocal').innerHTML=(abierto?'🟢 <b>Abierto</b>':'🔴 <b>Cerrado</b>')+' · Lun–Sáb 10:00 a.m.–5:00 p.m.'}
 estadoLocal();setInterval(estadoLocal,60000);
+// Contador anonimo de usuarios (v2.4.8): codigo al azar local, nunca se envia;
+// solo avisos agregados: instalacion (1 vez), activo del dia (1 vez/dia) y
+// en linea (1 vez por bloque de 5 min mientras la app esta abierta).
+(function(){try{
+var NS='reyes378-9e9b517bc19de4d44c9c0faef490c6af';
+var id=localStorage.getItem('usuario378');
+if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem('usuario378',id)}
+function hit(clave,flag){if(flag&&localStorage.getItem(flag))return Promise.resolve();
+return fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+clave,{mode:'cors',cache:'no-store'})
+.then(function(r){if(r.ok&&flag)localStorage.setItem(flag,'1')}).catch(function(){})}
+function hoy(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function bloque(){var t=Math.floor(Date.now()/300000);var d=new Date(t*300000);
+return 'enlinea-'+d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')}
+function avisar(){if(!navigator.onLine)return;
+hit('instalaciones','contador378-instalado');
+hit('activos-'+hoy(),'contador378-dia-'+hoy());
+var b=bloque();hit(b,'contador378-'+b)}
+avisar();setInterval(avisar,60000);
+window.addEventListener('online',avisar);
+}catch(e){}})();
+
 aplicarTema();chipsRender();render();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
