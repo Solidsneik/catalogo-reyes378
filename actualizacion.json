@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-campioni",
+ "version": "2026-12-16-guantanamera-rocky-voz",
  "adiciones": [
   [
    "Series",
@@ -45,6 +45,78 @@
     "Giuseppe Gandini",
     "Betti Pedrazzi",
     "Antonio Gerardi"
+   ],
+   "2026-12-16"
+  ],
+  [
+   "Películas",
+   "Guantanamera",
+   2026,
+   0,
+   "Acción, Aventura",
+   "",
+   "Dasha, una bloguera de viajes extremos, es invitada a Cuba para filmar una inmersión, sin saber que la han atraído para buscar un documento crucial desaparecido antes de la Revolución, según el cual Estados Unidos debía devolver la base de Guantánamo. Su abuelo Lev, antiguo oficial de inteligencia de 82 años que encontró el documento y no completó la misión por amor, debe regresar a la isla para liberarla. Coproducción ruso-cubana de Serguéi Mokritskiy.",
+   "1920x1080 FHD",
+   "Subtitulada",
+   "",
+   "Guantanamera",
+   [
+    "Alexandra Tulinova",
+    "Sergey Shakurov",
+    "Ilya Shlyaga",
+    "Carlos Enrique Almirante",
+    "Caleb Casas",
+    "Eslinda Núñez",
+    "Darianis Palenzuela",
+    "Miriam Socarrás"
+   ],
+   "2026-12-16"
+  ],
+  [
+   "Películas",
+   "Yo soy Rocky",
+   2026,
+   0,
+   "Drama, Biográfico",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-poster.jpg",
+   "En los años setenta, un desconocido Sylvester Stallone, pobre y rechazado por Hollywood, escribe en pocos días el guion de Rocky y se niega a venderlo si no lo protagoniza él. Drama biográfico de Peter Farrelly sobre cómo nació la película de 1976.",
+   "1920x1080 FHD",
+   "Latino",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-banner.jpg",
+   "I Play Rocky",
+   [
+    "Anthony Ippolito",
+    "AnnaSophia Robb",
+    "Stephan James",
+    "Matt Dillon",
+    "P.J. Byrne",
+    "Toby Kebbell",
+    "Tracy Letts",
+    "Jay Duplass"
+   ],
+   "2026-12-16"
+  ],
+  [
+   "Películas",
+   "La voz quebrada",
+   2026,
+   0,
+   "Documental",
+   "",
+   "En el verano de 1936, Federico García Lorca y Juan Ramírez de Lucas proyectaban abandonar España y empezar una nueva vida en México; semanas después Lorca fue asesinado. Noventa años más tarde, Manuel Menchón reconstruye aquella historia de amor a partir de los diarios, cartas y recuerdos que Juan conservó en secreto.",
+   "1920x1080 FHD",
+   "Castellano",
+   "",
+   "Lorca: Broken Voices",
+   [
+    "Álvaro Morte",
+    "Francesco Carril",
+    "Joaquín Notario",
+    "Pedro Casablanc",
+    "Verónica Sánchez",
+    "Víctor Clavijo",
+    "María Galiana",
+    "Alberto San Juan"
    ],
    "2026-12-16"
   ]
