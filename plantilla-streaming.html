@@ -68,7 +68,7 @@ let vistosEn={};try{vistosEn=JSON.parse(localStorage.getItem('estrenos378')||'{}
 for(let a of arr||[]){let k=a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2];
 let ts=a[12]?Date.parse(a[12]):(vistosEn[k]||Date.now());if(isNaN(ts))ts=Date.now();if(ts>Date.now())ts=Date.now();
 if(!vistosEn[k]||a[12])vistosEn[k]=ts;
-if(porClave[k]){if(porClave[k].nuevo&&a[12])porClave[k].agregado=ts;continue}
+if(porClave[k]){let x=porClave[k];if(x.nuevo){if(a[12])x.agregado=ts;let antes=x.poster;if(a[3])x.temporadas=a[3];if(a[4])x.genero=a[4];if(a[5])x.poster=a[5];if(a[6])x.sinopsis=a[6];if(a[7])x.calidad=a[7];if(a[8])x.audio=a[8];if(a[9])x.banner=a[9];if(a[10])x.alt=a[10];if(a[11]&&a[11].length)x.reparto=a[11];if(x.poster&&x.poster!=antes)n++}continue}
 let x={i:DATA.length,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[],nuevo:true,agregado:ts};
 DATA.push(x);porClave[k]=x;n++}
 try{localStorage.setItem('estrenos378',JSON.stringify(vistosEn))}catch(e){}return n}
@@ -77,7 +77,7 @@ async function actualizar(){if(!navigator.onLine){alert('Sin conexión: estás v
 updBtn.textContent='↻ Buscando...';
 try{let r=await fetch('https://solidsneik.github.io/catalogo-reyes378/actualizacion.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
 let j=await r.json();let prev=JSON.parse(localStorage.getItem('actualizaciones378')||'[]');
-let todas=prev.concat(j.adiciones||[]);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config){if(Array.isArray(j.config.subgenerosSolo))subgenerosSolo=j.config.subgenerosSolo;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
+let porK={};prev.concat(j.adiciones||[]).forEach(a=>porK[a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2]]=a);let todas=Object.values(porK);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config){if(Array.isArray(j.config.subgenerosSolo))subgenerosSolo=j.config.subgenerosSolo;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
 let n=aplicarAdiciones(j.adiciones||[]);chipsRender();render();
 alert(n?('Actualizado: '+n+' fichas nuevas con sinopsis y pósters.'):'Ya tienes el catálogo al día.')}
 catch(e){alert('No se pudo actualizar ahora. Sigues viendo todo lo cargado offline.')}
