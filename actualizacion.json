@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-estrenos-7dias",
+ "version": "2026-12-16-campioni",
  "adiciones": [
   [
    "Series",
@@ -22,6 +22,29 @@
     "Flora Martínez",
     "Jason Day",
     "Consuelo Luzardo"
+   ],
+   "2026-12-16"
+  ],
+  [
+   "Películas",
+   "Un equipo de campeones",
+   2026,
+   0,
+   "Comedia, Drama",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-poster.jpg",
+   "Marco, un entrenador de baloncesto impulsivo, pierde su trabajo y, tras un altercado con la policía, debe cumplir servicio comunitario entrenando a los Squinternati, un equipo de jóvenes neurodivergentes de una parroquia de la provincia de Bolonia. Lo que empieza como un castigo se convierte en una oportunidad de redimirse. Película italiana de Netflix, remake de Campeones.",
+   "1920x1080 FHD",
+   "Castellano",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-banner.jpg",
+   "Campioni / The Champs",
+   [
+    "Alessandro Gassmann",
+    "Anna Ferzetti",
+    "Flaminia Pricolo",
+    "Francesco Brandi",
+    "Giuseppe Gandini",
+    "Betti Pedrazzi",
+    "Antonio Gerardi"
    ],
    "2026-12-16"
   ]
