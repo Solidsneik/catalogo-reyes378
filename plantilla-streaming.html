@@ -29,7 +29,7 @@ const TIPOS=['Últimos Estrenos','Copia de Cine','Juegos Android','Series','Pel�
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 tabs.innerHTML=TIPOS.map(t=>`<button class="tab ${t==tipo?'on':''}" onclick="setT('${t}',this)">${t}</button>`).join('');
 function setT(t,el){actorFiltro=null;tipo=t;genero='TODOS';limite=120;document.querySelectorAll('.tab').forEach(c=>c.classList.remove('on'));el.classList.add('on');chipsRender();render();window.scrollTo(0,0)}
-function chipsRender(){if(!subgenerosSolo.includes(tipo)){genero='TODOS';chips.innerHTML='';chips.style.display='none';return}chips.style.display='flex';let gs=['TODOS',...new Set(DATA.filter(x=>x.tipo==tipo).map(x=>x.genero))].sort();chips.innerHTML=gs.map(g=>`<button class="chip ${g==genero?'on':''}" onclick="setG(this.dataset.g,this)" data-g="${esc(g)}">${esc(g)}</button>`).join('')}
+function chipsRender(){if(!subgenerosSolo.includes(tipo)){genero='TODOS';chips.innerHTML='';chips.style.display='none';return}chips.style.display='flex';let gs=['TODOS',...[...new Set(DATA.filter(x=>x.tipo==tipo).map(x=>x.genero))].filter(g=>g&&g!='TODOS').sort()];chips.innerHTML=gs.map(g=>`<button class="chip ${g==genero?'on':''}" onclick="setG(this.dataset.g,this)" data-g="${esc(g)}">${esc(g)}</button>`).join('')}
 function setG(g,el){genero=g;limite=120;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');render()}
 q.oninput=()=>{limite=120;render()};
 function card(x){return `<div class="card" onclick="ver(${x.i})">${x.poster?`<img class="poster" src="${x.poster}" loading="lazy" alt="${esc(x.titulo)}" onerror="this.outerHTML='<div class=&quot;noimg&quot;>'+this.alt+'</div>'">`:`<div class="noimg">${esc(x.titulo)}</div>`}<div class="info"><b>${esc(x.titulo)}</b>${x.alt?'<span>'+esc(x.alt)+'</span><br>':''}<span>${x.ano||''}${x.temporadas?' · '+x.temporadas+' temp.':''}</span><br><span class="tag">${esc(x.genero)}</span></div></div>`}
@@ -173,7 +173,7 @@ box.innerHTML='<div class="dc"><h2>👑 Contador Reyes 378</h2>'
 modal.scrollTop=0})};
 window.claveContador378=function(){
 var inp=document.getElementById('clave378');
-if(inp&&huella(inp.value.trim())===4291864327){verContador378()}
+if(inp&&huella(inp.value.trim())===167526944){verContador378()}
 else{var e=document.getElementById('claveError');if(e)e.textContent='Clave incorrecta.';if(inp){inp.value='';inp.focus()}}};
 function pedirClave(){
 box.innerHTML='<div class="dc"><h2>👑 Reyes 378</h2><p class="meta">Escribe tu clave para ver el contador.</p>'
