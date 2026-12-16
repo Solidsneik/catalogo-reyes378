@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "actualizado": "16/12/2026",
+  "cats": [
+    {"n": "Aseo", "e": "🧼"},
+    {"n": "Cárnicos", "e": "🥩"},
+    {"n": "Confituras", "e": "🍬"},
+    {"n": "Perfumería", "e": "🌸"},
+    {"n": "Belleza y Cosméticos", "e": "💄"},
+    {"n": "Lácteos", "e": "🧀"}
+  ],
+  "items": [
+    {"n": "Jabón de baño", "c": "Aseo", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo: edita precio y foto en el panel secreto"},
+    {"n": "Pollo", "c": "Cárnicos", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo"},
+    {"n": "Caramelos", "c": "Confituras", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo"},
+    {"n": "Perfume", "c": "Perfumería", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo"},
+    {"n": "Labial", "c": "Belleza y Cosméticos", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo"},
+    {"n": "Queso", "c": "Lácteos", "p": 0, "stock": 10, "s": 1, "d": "Ejemplo"}
+  ],
+  "wa": "",
+  "acceptTransfer": 1,
+  "transferInfo": ""
+}
