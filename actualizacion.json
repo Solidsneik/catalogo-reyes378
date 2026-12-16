@@ -1,1 +1,35 @@
-{"version": "2026-12-16-tema-guia", "adiciones": [], "config": {"subgenerosSolo": ["Series", "Películas"]}}
+{
+ "version": "2026-12-16-brisas-estrenos",
+ "adiciones": [
+  [
+   "Series",
+   "En diciembre llegaban las brisas",
+   2026,
+   1,
+   "Drama",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/en-diciembre-llegaban-las-brisas-poster.jpg",
+   "Barranquilla, 1958. Lina, Dora, Catalina y Beatriz, cuatro amigas de la alta sociedad caribeña, crecen con un destino ya escrito: matrimonio conveniente, casa y silencio. Entre pasiones, secretos y las apariencias de sus familias, cada una buscará ser dueña de su propio destino. Serie colombiana de Netflix basada en la novela de Marvel Moreno.",
+   "",
+   "",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/en-diciembre-llegaban-las-brisas-banner.jpg",
+   "The December Breeze",
+   [
+    "Daniella Reyes",
+    "Francisca Estévez",
+    "Melanie Dell'Olmo",
+    "Valentina Duque",
+    "Juan Pablo Urrego",
+    "Flora Martínez",
+    "Jason Day",
+    "Consuelo Luzardo"
+   ]
+  ]
+ ],
+ "config": {
+  "subgenerosSolo": [
+   "Series",
+   "Películas"
+  ],
+  "estrenosDesde": 2025
+ }
+}
