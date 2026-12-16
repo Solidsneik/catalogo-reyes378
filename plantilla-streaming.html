@@ -8,8 +8,13 @@
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px;padding:14px 16px}.grid .card{flex:none}
 #modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;overflow:auto}#box{max-width:560px;margin:4vh auto;background:#14141a;border-radius:22px;overflow:hidden}#box .banner{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 25%;display:block;background:#000}#box .dp{width:150px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin:-70px 0 10px;position:relative;box-shadow:0 8px 28px #000}#box .dc{padding:20px}#box h2{margin:0 0 8px;font-size:28px}.meta{color:#bbb;line-height:1.55}.sin{color:#e6e6e6;line-height:1.55}.cast{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.cast button{border:1px solid #39ff14;background:#12240f;color:#d8ffc8;border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer}.simrail{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px}.simrail .card{flex:0 0 118px}button.act{width:100%;padding:14px;border:0;border-radius:12px;background:#39ff14;font-weight:800;font-size:16px;margin-top:12px;color:#000}
 #waBtn{position:fixed;right:16px;bottom:78px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;z-index:9;box-shadow:0 4px 16px #000a}#waBtn svg{width:32px;height:32px;fill:#fff}#updBtn{margin-left:auto;background:#17171d;color:#39ff14;border:1px solid #39ff14;border-radius:999px;padding:10px 14px;font-weight:800}#temaBtn,#guiaBtn{flex:0 0 auto;width:42px;height:42px;background:#17171d;color:#fff;border:1px solid #39ff14;border-radius:50%;font-size:19px;cursor:pointer}.guia{text-align:left;line-height:1.55}.guia li{margin:9px 0}body.claro{background:#f4f4f6;color:#111}body.claro header{background:linear-gradient(#f4f4f6ee,#f4f4f699)}body.claro header p{color:#555}body.claro .tab,body.claro .chip,body.claro input{background:#fff;color:#111;border-color:#ccc}body.claro .tab.on{background:#39ff14;color:#000;border-color:#39ff14}body.claro .chip.on{background:#111;color:#fff}body.claro .card{background:#fff;box-shadow:0 1px 5px #0002}body.claro .info span{color:#555}body.claro .tag{color:#128a00!important}body.claro #count{color:#555!important}body.claro #hero{background:#ddd}body.claro #box{background:#fff;color:#111}body.claro .meta{color:#444}body.claro .sin{color:#222}body.claro .cast button{background:#eaffea;color:#0a5c00}body.claro #mas,body.claro #navBtns button{background:#fff;color:#0a7a00}body.claro #updBtn,body.claro #temaBtn,body.claro #guiaBtn{background:#fff;color:#0a7a00}#listaBtn{position:fixed;right:16px;bottom:16px;background:#39ff14;color:#000;border:0;border-radius:999px;padding:14px 18px;font-weight:800;z-index:9}#mas{display:block;margin:10px auto 90px;padding:13px 26px;border-radius:999px;border:1px solid #39ff14;background:#111;color:#fff}#navBtns{position:fixed;left:16px;bottom:16px;display:flex;gap:10px;z-index:9}#navBtns button{background:#111;color:#39ff14;border:1px solid #39ff14;border-radius:999px;padding:14px 18px;font-weight:800}
+body.tema-verde{background:#04140a}body.tema-rojo{background:#160505}body.tema-dorado{background:#171106}body.tema-morado{background:#12071f}
+body.tema-rojo h1 span,body.tema-rojo .tag{color:#ff3b30!important}body.tema-rojo .tab.on,body.tema-rojo #listaBtn{background:#ff3b30;color:#fff;border-color:#ff3b30}body.tema-rojo #updBtn,body.tema-rojo #temaBtn,body.tema-rojo #guiaBtn,body.tema-rojo #mas,body.tema-rojo #navBtns button{border-color:#ff3b30;color:#ff6b64}
+body.tema-dorado h1 span,body.tema-dorado .tag{color:#f5c518!important}body.tema-dorado .tab.on,body.tema-dorado #listaBtn{background:#f5c518;color:#000;border-color:#f5c518}body.tema-dorado #updBtn,body.tema-dorado #temaBtn,body.tema-dorado #guiaBtn,body.tema-dorado #mas,body.tema-dorado #navBtns button{border-color:#f5c518;color:#f5c518}
+body.tema-morado h1 span,body.tema-morado .tag{color:#bf5af2!important}body.tema-morado .tab.on,body.tema-morado #listaBtn{background:#bf5af2;color:#fff;border-color:#bf5af2}body.tema-morado #updBtn,body.tema-morado #temaBtn,body.tema-morado #guiaBtn,body.tema-morado #mas,body.tema-morado #navBtns button{border-color:#bf5af2;color:#d8a6ff}
+body.tema-verde .card{background:#0a2414}body.tema-rojo .card{background:#2a0d0d}body.tema-dorado .card{background:#2a2010}body.tema-morado .card{background:#221136}
 </style></head><body>
-<header><img src="icon.png" alt=""><div><h1>REYES <span>378</span></h1><p>Catálogo · WhatsApp 53707641</p></div><button id="guiaBtn" onclick="verGuia()" aria-label="Guía de uso" title="Guía de uso">❓</button><button id="temaBtn" onclick="alternarTema()" aria-label="Modo claro u oscuro" title="Modo claro/oscuro">☀️</button><button id="updBtn" onclick="actualizar()">↻ Actualizar</button></header>
+<header><img src="icon.png" alt=""><div><h1>REYES <span>378</span></h1><p>Catálogo · WhatsApp 53707641<br><span id="estadoLocal"></span></p></div><button id="guiaBtn" onclick="verGuia()" aria-label="Guía de uso" title="Guía de uso">❓</button><button id="temaBtn" onclick="alternarTema()" aria-label="Modo claro u oscuro" title="Tema: oscuro, claro, verde, rojo, dorado, morado">🎨</button><button id="updBtn" onclick="actualizar()">↻ Actualizar</button></header>
 <div class="tabs" id="tabs"></div>
 <div class="bar"><input id="q" placeholder="🔎 Buscar título..."><div class="chips" id="chips"></div><div id="count" style="color:#999"></div></div>
 <div id="hero"></div><div id="grid"></div><button id="mas" onclick="limite+=120;render()">Mostrar más</button>
@@ -19,8 +24,8 @@
 <div id="modal" onclick="if(event.target==this)this.style.display='none'"><div id="box"></div></div>
 <script>
 const RAW=__DATA__;
-const DATA=RAW.map((a,i)=>({i,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[]}))
-const TIPOS=['Últimos Estrenos','Series','Películas','Películas Animadas','Series Animadas','Novelas','Doramas','Miniseries','Animes','Realities/Otros'];let subgenerosSolo=['Series','Películas'],estrenosDesde=2025;try{let _cfg=JSON.parse(localStorage.getItem('config378')||'{}');if(Array.isArray(_cfg.subgenerosSolo))subgenerosSolo=_cfg.subgenerosSolo;if(_cfg.estrenosDesde)estrenosDesde=_cfg.estrenosDesde}catch(e){}let tipo='Últimos Estrenos',genero='TODOS',actorFiltro=null,limite=120,lista=JSON.parse(localStorage.getItem('lista378')||'[]');
+const DATA=RAW.map((a,i)=>({i,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[],nuevo:false}))
+const TIPOS=['Últimos Estrenos','Copia de Cine','Series','Películas','Películas Animadas','Series Animadas','Novelas','Doramas','Miniseries','Animes','Realities/Otros'];let subgenerosSolo=['Series','Películas'];try{let _cfg=JSON.parse(localStorage.getItem('config378')||'{}');if(Array.isArray(_cfg.subgenerosSolo))subgenerosSolo=_cfg.subgenerosSolo}catch(e){}let tipo='Últimos Estrenos',genero='TODOS',actorFiltro=null,limite=120,lista=JSON.parse(localStorage.getItem('lista378')||'[]');
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 tabs.innerHTML=TIPOS.map(t=>`<button class="tab ${t==tipo?'on':''}" onclick="setT('${t}',this)">${t}</button>`).join('');
 function setT(t,el){actorFiltro=null;tipo=t;genero='TODOS';limite=120;document.querySelectorAll('.tab').forEach(c=>c.classList.remove('on'));el.classList.add('on');chipsRender();render();window.scrollTo(0,0)}
@@ -28,14 +33,14 @@ function chipsRender(){if(!subgenerosSolo.includes(tipo)){genero='TODOS';chips.i
 function setG(g,el){genero=g;limite=120;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');render()}
 q.oninput=()=>{limite=120;render()};
 function card(x){return `<div class="card" onclick="ver(${x.i})">${x.poster?`<img class="poster" src="${x.poster}" loading="lazy" alt="${esc(x.titulo)}" onerror="this.outerHTML='<div class=&quot;noimg&quot;>'+this.alt+'</div>'">`:`<div class="noimg">${esc(x.titulo)}</div>`}<div class="info"><b>${esc(x.titulo)}</b>${x.alt?'<span>'+esc(x.alt)+'</span><br>':''}<span>${x.ano||''}${x.temporadas?' · '+x.temporadas+' temp.':''}</span><br><span class="tag">${esc(x.genero)}</span></div></div>`}
-function render(){let t=q.value.toLowerCase().trim();let r=actorFiltro?DATA.filter(x=>(x.reparto||[]).includes(actorFiltro)):DATA.filter(x=>(tipo=='Últimos Estrenos'?(+x.ano>=estrenosDesde):(x.tipo==tipo&&(genero=='TODOS'||x.genero==genero)))&&(x.titulo+' '+(x.alt||'')+' '+(x.reparto||[]).join(' ')).toLowerCase().includes(t));if(tipo=='Últimos Estrenos'&&!actorFiltro)r.sort((a,b)=>(+b.ano-+a.ano)||(b.i-a.i));
+function render(){let t=q.value.toLowerCase().trim();let r=actorFiltro?DATA.filter(x=>(x.reparto||[]).includes(actorFiltro)):DATA.filter(x=>(tipo=='Últimos Estrenos'?(x.nuevo&&Date.now()-x.agregado<7*864e5):tipo=='Copia de Cine'?x.calidad=='Copia de Cine':(x.tipo==tipo&&(genero=='TODOS'||x.genero==genero)))&&(x.titulo+' '+(x.alt||'')+' '+(x.reparto||[]).join(' ')).toLowerCase().includes(t));if(tipo=='Últimos Estrenos'&&!actorFiltro)r.sort((a,b)=>b.i-a.i);if(tipo=='Copia de Cine'&&!actorFiltro)r.sort((a,b)=>(+b.ano||0)-(+a.ano||0));
 count.textContent=actorFiltro?(r.length+' título(s) con '+actorFiltro+' en tu colección'):(r.length+' títulos en '+tipo);listaBtn.textContent='📋 Mi lista ('+lista.length+')';
 let dest=r.find(x=>x.poster&&x.sinopsis)||r[0];
 hero.style.display=(!t&&!actorFiltro&&dest)?'block':'none';
 if(dest)hero.innerHTML=`${dest.poster?`<img src="${dest.poster}" alt="">`:''}<div class="ht"><h2>${esc(dest.titulo)}</h2><p>${esc(dest.sinopsis||'')}</p><b>${dest.ano||''} · ${esc(dest.genero)}</b></div>`,hero.onclick=()=>ver(dest.i);
-if(!t&&!actorFiltro&&genero=='TODOS'&&tipo!='Últimos Estrenos'){mas.style.display='none';let gs=[...new Set(r.map(x=>x.genero))].sort();
+if(!t&&!actorFiltro&&genero=='TODOS'&&tipo!='Últimos Estrenos'&&tipo!='Copia de Cine'){mas.style.display='none';let gs=[...new Set(r.map(x=>x.genero))].sort();
 grid.className='';grid.innerHTML=gs.map(g=>{let items=r.filter(x=>x.genero==g).slice(0,30);return `<section class="row"><h3>${esc(g)}</h3><div class="rail">${items.map(card).join('')}</div></section>`}).join('')||'<p style="padding:16px">Sin títulos todavía.</p>'}
-else{grid.className='grid';mas.style.display=r.length>limite?'block':'none';grid.innerHTML=r.slice(0,limite).map(card).join('')||'<p style="padding:16px">Sin resultados.</p>'}}
+else{grid.className='grid';mas.style.display=r.length>limite?'block':'none';grid.innerHTML=r.slice(0,limite).map(card).join('')||(tipo=='Últimos Estrenos'&&!t?'<p style="padding:16px">Todavía no hay estrenos agregados. Con internet, toca ↻ Actualizar y aquí saldrá solo lo nuevo que se vaya agregando, y a la semana sale solo de esta sección.</p>':'<p style="padding:16px">Sin resultados.</p>')}}
 
 function verActor(nombre){actorFiltro=nombre;modal.style.display='none';limite=500;render();window.scrollTo(0,0)}
 function similares(x){let gs=String(x.genero||'').toLowerCase().split(/[,/]/).map(g=>g.trim()).filter(Boolean);
@@ -58,24 +63,35 @@ function irHome(){guardarNav();aplicarEstado({tipo:'Últimos Estrenos',genero:'T
 function irAtras(){if(modal.style.display=='block'){modal.style.display='none';return}let e=pilaNav.pop();if(e)aplicarEstado(e);else window.scrollTo(0,0)}
 
 // Actualizaciones: offline se ve todo lo cargado; con conexión baja fichas nuevas
-function aplicarAdiciones(arr){let vistos=new Set(DATA.map(x=>x.tipo+'|'+x.titulo.toLowerCase()+'|'+x.ano));let n=0;
-for(let a of arr||[]){let k=a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2];if(vistos.has(k))continue;vistos.add(k);
-DATA.push({i:DATA.length,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[]});n++}return n}
+function aplicarAdiciones(arr){let porClave={};DATA.forEach(x=>porClave[x.tipo+'|'+x.titulo.toLowerCase()+'|'+x.ano]=x);let n=0;
+let vistosEn={};try{vistosEn=JSON.parse(localStorage.getItem('estrenos378')||'{}')}catch(e){}
+for(let a of arr||[]){let k=a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2];
+let ts=a[12]?Date.parse(a[12]):(vistosEn[k]||Date.now());if(isNaN(ts))ts=Date.now();if(ts>Date.now())ts=Date.now();
+if(!vistosEn[k]||a[12])vistosEn[k]=ts;
+if(porClave[k]){if(porClave[k].nuevo&&a[12])porClave[k].agregado=ts;continue}
+let x={i:DATA.length,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[],nuevo:true,agregado:ts};
+DATA.push(x);porClave[k]=x;n++}
+try{localStorage.setItem('estrenos378',JSON.stringify(vistosEn))}catch(e){}return n}
 try{aplicarAdiciones(JSON.parse(localStorage.getItem('actualizaciones378')||'[]'))}catch(e){}
 async function actualizar(){if(!navigator.onLine){alert('Sin conexión: estás viendo todo el catálogo ya cargado offline.');return}
 updBtn.textContent='↻ Buscando...';
 try{let r=await fetch('https://solidsneik.github.io/catalogo-reyes378/actualizacion.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
 let j=await r.json();let prev=JSON.parse(localStorage.getItem('actualizaciones378')||'[]');
-let todas=prev.concat(j.adiciones||[]);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config){if(Array.isArray(j.config.subgenerosSolo))subgenerosSolo=j.config.subgenerosSolo;if(j.config.estrenosDesde)estrenosDesde=j.config.estrenosDesde;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
+let todas=prev.concat(j.adiciones||[]);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config){if(Array.isArray(j.config.subgenerosSolo))subgenerosSolo=j.config.subgenerosSolo;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
 let n=aplicarAdiciones(j.adiciones||[]);chipsRender();render();
 alert(n?('Actualizado: '+n+' fichas nuevas con sinopsis y pósters.'):'Ya tienes el catálogo al día.')}
 catch(e){alert('No se pudo actualizar ahora. Sigues viendo todo lo cargado offline.')}
 updBtn.textContent='↻ Actualizar'}
-let tema=localStorage.getItem('tema378')||'oscuro';
-function aplicarTema(){document.body.classList.toggle('claro',tema=='claro');temaBtn.textContent=tema=='claro'?'🌙':'☀️';let m=document.querySelector('meta[name=theme-color]');if(m)m.content=tema=='claro'?'#f4f4f6':'#0b0b0f'}
-function alternarTema(){tema=tema=='claro'?'oscuro':'claro';localStorage.setItem('tema378',tema);aplicarTema()}
+const TEMAS=['oscuro','claro','verde','rojo','dorado','morado'];
+let tema=localStorage.getItem('tema378')||'oscuro';if(!TEMAS.includes(tema))tema='oscuro';
+function aplicarTema(){document.body.classList.toggle('claro',tema=='claro');
+TEMAS.forEach(t=>document.body.classList.toggle('tema-'+t,tema==t));
+temaBtn.textContent='🎨';temaBtn.title='Tema: '+tema+' (toca para cambiar)';
+let m=document.querySelector('meta[name=theme-color]');if(m)m.content={claro:'#f4f4f6',verde:'#04140a',rojo:'#160505',dorado:'#171106',morado:'#12071f'}[tema]||'#0b0b0f'}
+function alternarTema(){tema=TEMAS[(TEMAS.indexOf(tema)+1)%TEMAS.length];localStorage.setItem('tema378',tema);aplicarTema();alert('Tema: '+tema)}
 function verGuia(){box.innerHTML='<div class="dc guia"><h2>📖 Guía de uso</h2><ul>'
-+'<li><b>Últimos Estrenos:</b> lo más nuevo del catálogo, ordenado por año y lo recién agregado primero.</li>'
++'<li><b>Últimos Estrenos:</b> solo lo que se vaya agregando nuevo al catálogo por actualización, lo más reciente primero. A la semana sale solo de esta sección y queda en su apartado (Series, Películas…).</li>'
++'<li><b>Copia de Cine:</b> solo los títulos en calidad Copia de Cine (CC).</li>'
 +'<li><b>Apartados:</b> toca Series, Películas, Novelas, Doramas, Animes y demás arriba para cambiar de sección.</li>'
 +'<li><b>Subgéneros:</b> los filtros de género (Acción, Drama…) solo salen en <b>Series</b> y <b>Películas</b>.</li>'
 +'<li><b>Buscar:</b> escribe el título en español o inglés, o el nombre de un actor o actriz.</li>'
@@ -84,9 +100,13 @@ function verGuia(){box.innerHTML='<div class="dc guia"><h2>📖 Guía de uso</h2
 +'<li><b>Recomendaciones:</b> debajo de la descripción salen títulos similares; toca uno para abrirlo.</li>'
 +'<li><b>Mi lista:</b> agrega lo que quieras copiar y envíalo directo a WhatsApp Reyes 378 con el botón verde.</li>'
 +'<li><b>Home / Regresar:</b> vuelve al inicio o a la pantalla anterior.</li>'
-+'<li><b>☀️ / 🌙:</b> cambia entre modo claro y modo oscuro; queda guardado.</li>'
++'<li><b>🟢 / 🔴:</b> bombillo de abierto o cerrado, lunes a sábado de 10:00 a.m. a 5:00 p.m.</li>'
++'<li><b>🎨 Temas:</b> toca para cambiar entre oscuro, claro, verde, rojo, dorado y morado; queda guardado.</li>'
 +'<li><b>↻ Actualizar:</b> con internet baja las fichas nuevas. Sin internet ves todo el catálogo ya cargado.</li></ul>'
 +'<button class="act" onclick="modal.style.display=\'none\'">Cerrar</button></div>';modal.style.display='block';modal.scrollTop=0}
+function estadoLocal(){let d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;let abierto=dia>=1&&dia<=6&&h>=10&&h<17;
+document.getElementById('estadoLocal').innerHTML=(abierto?'🟢 <b>Abierto</b>':'🔴 <b>Cerrado</b>')+' · Lun–Sáb 10:00 a.m.–5:00 p.m.'}
+estadoLocal();setInterval(estadoLocal,60000);
 aplicarTema();chipsRender();render();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
