@@ -20,7 +20,7 @@
 <script>
 const RAW=__DATA__;
 const DATA=RAW.map((a,i)=>({i,tipo:a[0],titulo:a[1],ano:a[2],temporadas:a[3],genero:a[4],poster:a[5],sinopsis:a[6],calidad:a[7],audio:a[8],banner:a[9]||null,alt:a[10]||null,reparto:a[11]||[]}))
-const TIPOS=['Series','Películas','Películas Animadas','Series Animadas','Novelas','Doramas','Miniseries','Animes','Realities/Otros'];let subgenerosSolo=['Series','Películas'];try{let _cfg=JSON.parse(localStorage.getItem('config378')||'{}');if(Array.isArray(_cfg.subgenerosSolo))subgenerosSolo=_cfg.subgenerosSolo}catch(e){}let tipo='Series',genero='TODOS',actorFiltro=null,limite=120,lista=JSON.parse(localStorage.getItem('lista378')||'[]');
+const TIPOS=['Últimos Estrenos','Series','Películas','Películas Animadas','Series Animadas','Novelas','Doramas','Miniseries','Animes','Realities/Otros'];let subgenerosSolo=['Series','Películas'],estrenosDesde=2025;try{let _cfg=JSON.parse(localStorage.getItem('config378')||'{}');if(Array.isArray(_cfg.subgenerosSolo))subgenerosSolo=_cfg.subgenerosSolo;if(_cfg.estrenosDesde)estrenosDesde=_cfg.estrenosDesde}catch(e){}let tipo='Últimos Estrenos',genero='TODOS',actorFiltro=null,limite=120,lista=JSON.parse(localStorage.getItem('lista378')||'[]');
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 tabs.innerHTML=TIPOS.map(t=>`<button class="tab ${t==tipo?'on':''}" onclick="setT('${t}',this)">${t}</button>`).join('');
 function setT(t,el){actorFiltro=null;tipo=t;genero='TODOS';limite=120;document.querySelectorAll('.tab').forEach(c=>c.classList.remove('on'));el.classList.add('on');chipsRender();render();window.scrollTo(0,0)}
@@ -28,12 +28,12 @@ function chipsRender(){if(!subgenerosSolo.includes(tipo)){genero='TODOS';chips.i
 function setG(g,el){genero=g;limite=120;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');render()}
 q.oninput=()=>{limite=120;render()};
 function card(x){return `<div class="card" onclick="ver(${x.i})">${x.poster?`<img class="poster" src="${x.poster}" loading="lazy" alt="${esc(x.titulo)}" onerror="this.outerHTML='<div class=&quot;noimg&quot;>'+this.alt+'</div>'">`:`<div class="noimg">${esc(x.titulo)}</div>`}<div class="info"><b>${esc(x.titulo)}</b>${x.alt?'<span>'+esc(x.alt)+'</span><br>':''}<span>${x.ano||''}${x.temporadas?' · '+x.temporadas+' temp.':''}</span><br><span class="tag">${esc(x.genero)}</span></div></div>`}
-function render(){let t=q.value.toLowerCase().trim();let r=actorFiltro?DATA.filter(x=>(x.reparto||[]).includes(actorFiltro)):DATA.filter(x=>x.tipo==tipo&&(genero=='TODOS'||x.genero==genero)&&(x.titulo+' '+(x.alt||'')+' '+(x.reparto||[]).join(' ')).toLowerCase().includes(t));
+function render(){let t=q.value.toLowerCase().trim();let r=actorFiltro?DATA.filter(x=>(x.reparto||[]).includes(actorFiltro)):DATA.filter(x=>(tipo=='Últimos Estrenos'?(+x.ano>=estrenosDesde):(x.tipo==tipo&&(genero=='TODOS'||x.genero==genero)))&&(x.titulo+' '+(x.alt||'')+' '+(x.reparto||[]).join(' ')).toLowerCase().includes(t));if(tipo=='Últimos Estrenos'&&!actorFiltro)r.sort((a,b)=>(+b.ano-+a.ano)||(b.i-a.i));
 count.textContent=actorFiltro?(r.length+' título(s) con '+actorFiltro+' en tu colección'):(r.length+' títulos en '+tipo);listaBtn.textContent='📋 Mi lista ('+lista.length+')';
 let dest=r.find(x=>x.poster&&x.sinopsis)||r[0];
 hero.style.display=(!t&&!actorFiltro&&dest)?'block':'none';
 if(dest)hero.innerHTML=`${dest.poster?`<img src="${dest.poster}" alt="">`:''}<div class="ht"><h2>${esc(dest.titulo)}</h2><p>${esc(dest.sinopsis||'')}</p><b>${dest.ano||''} · ${esc(dest.genero)}</b></div>`,hero.onclick=()=>ver(dest.i);
-if(!t&&!actorFiltro&&genero=='TODOS'){mas.style.display='none';let gs=[...new Set(r.map(x=>x.genero))].sort();
+if(!t&&!actorFiltro&&genero=='TODOS'&&tipo!='Últimos Estrenos'){mas.style.display='none';let gs=[...new Set(r.map(x=>x.genero))].sort();
 grid.className='';grid.innerHTML=gs.map(g=>{let items=r.filter(x=>x.genero==g).slice(0,30);return `<section class="row"><h3>${esc(g)}</h3><div class="rail">${items.map(card).join('')}</div></section>`}).join('')||'<p style="padding:16px">Sin títulos todavía.</p>'}
 else{grid.className='grid';mas.style.display=r.length>limite?'block':'none';grid.innerHTML=r.slice(0,limite).map(card).join('')||'<p style="padding:16px">Sin resultados.</p>'}}
 
@@ -54,7 +54,7 @@ function verLista(){box.innerHTML='<div class="dc"><h2>Mi lista para copiar</h2>
 let pilaNav=[];function estadoActual(){return{tipo,genero,busqueda:q.value,scroll:window.scrollY}}function guardarNav(){pilaNav.push(estadoActual());if(pilaNav.length>50)pilaNav.shift()}
 const _setT=setT,_setG=setG;setT=function(t,el){guardarNav();_setT(t,el)};setG=function(g,el){guardarNav();_setG(g,el)};q.addEventListener('change',guardarNav);
 function aplicarEstado(e){tipo=e.tipo;genero=subgenerosSolo.includes(tipo)?e.genero:'TODOS';q.value=e.busqueda;limite=120;document.querySelectorAll('.tab').forEach(c=>c.classList.toggle('on',c.textContent==tipo));chipsRender();document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.textContent==genero));render();window.scrollTo(0,e.scroll||0)}
-function irHome(){guardarNav();aplicarEstado({tipo:'Series',genero:'TODOS',busqueda:'',scroll:0})}
+function irHome(){guardarNav();aplicarEstado({tipo:'Últimos Estrenos',genero:'TODOS',busqueda:'',scroll:0})}
 function irAtras(){if(modal.style.display=='block'){modal.style.display='none';return}let e=pilaNav.pop();if(e)aplicarEstado(e);else window.scrollTo(0,0)}
 
 // Actualizaciones: offline se ve todo lo cargado; con conexión baja fichas nuevas
@@ -66,7 +66,7 @@ async function actualizar(){if(!navigator.onLine){alert('Sin conexión: estás v
 updBtn.textContent='↻ Buscando...';
 try{let r=await fetch('https://solidsneik.github.io/catalogo-reyes378/actualizacion.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
 let j=await r.json();let prev=JSON.parse(localStorage.getItem('actualizaciones378')||'[]');
-let todas=prev.concat(j.adiciones||[]);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config&&Array.isArray(j.config.subgenerosSolo)){subgenerosSolo=j.config.subgenerosSolo;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
+let todas=prev.concat(j.adiciones||[]);localStorage.setItem('actualizaciones378',JSON.stringify(todas));if(j.config){if(Array.isArray(j.config.subgenerosSolo))subgenerosSolo=j.config.subgenerosSolo;if(j.config.estrenosDesde)estrenosDesde=j.config.estrenosDesde;localStorage.setItem('config378',JSON.stringify(j.config));if(!subgenerosSolo.includes(tipo))genero='TODOS'}
 let n=aplicarAdiciones(j.adiciones||[]);chipsRender();render();
 alert(n?('Actualizado: '+n+' fichas nuevas con sinopsis y pósters.'):'Ya tienes el catálogo al día.')}
 catch(e){alert('No se pudo actualizar ahora. Sigues viendo todo lo cargado offline.')}
@@ -75,6 +75,7 @@ let tema=localStorage.getItem('tema378')||'oscuro';
 function aplicarTema(){document.body.classList.toggle('claro',tema=='claro');temaBtn.textContent=tema=='claro'?'🌙':'☀️';let m=document.querySelector('meta[name=theme-color]');if(m)m.content=tema=='claro'?'#f4f4f6':'#0b0b0f'}
 function alternarTema(){tema=tema=='claro'?'oscuro':'claro';localStorage.setItem('tema378',tema);aplicarTema()}
 function verGuia(){box.innerHTML='<div class="dc guia"><h2>📖 Guía de uso</h2><ul>'
++'<li><b>Últimos Estrenos:</b> lo más nuevo del catálogo, ordenado por año y lo recién agregado primero.</li>'
 +'<li><b>Apartados:</b> toca Series, Películas, Novelas, Doramas, Animes y demás arriba para cambiar de sección.</li>'
 +'<li><b>Subgéneros:</b> los filtros de género (Acción, Drama…) solo salen en <b>Series</b> y <b>Películas</b>.</li>'
 +'<li><b>Buscar:</b> escribe el título en español o inglés, o el nombre de un actor o actriz.</li>'
