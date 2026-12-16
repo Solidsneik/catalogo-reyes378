@@ -14,7 +14,7 @@ body.tema-dorado h1 span,body.tema-dorado .tag{color:#f5c518!important}body.tema
 body.tema-morado h1 span,body.tema-morado .tag{color:#bf5af2!important}body.tema-morado .tab.on,body.tema-morado #listaBtn{background:#bf5af2;color:#fff;border-color:#bf5af2}body.tema-morado #updBtn,body.tema-morado #temaBtn,body.tema-morado #guiaBtn,body.tema-morado #mas,body.tema-morado #navBtns button{border-color:#bf5af2;color:#d8a6ff}
 body.tema-verde .card{background:#0a2414}body.tema-rojo .card{background:#2a0d0d}body.tema-dorado .card{background:#2a2010}body.tema-morado .card{background:#221136}
 </style></head><body>
-<header><img src="icon.png" alt=""><div class="brand"><h1>REYES <span>378</span></h1><p>Catálogo · WhatsApp 53707641</p></div><button id="guiaBtn" onclick="verGuia()" aria-label="Guía de uso" title="Guía de uso">❓</button><button id="temaBtn" onclick="alternarTema()" aria-label="Modo claro u oscuro" title="Tema: oscuro, claro, verde, rojo, dorado, morado">🎨</button><button id="updBtn" onclick="actualizar()">↻ Actualizar</button><div id="estadoLocal"></div></header>
+<header><img id="logo378" src="icon.png" alt=""><div class="brand"><h1>REYES <span>378</span></h1><p>Catálogo · WhatsApp 53707641</p></div><button id="guiaBtn" onclick="verGuia()" aria-label="Guía de uso" title="Guía de uso">❓</button><button id="temaBtn" onclick="alternarTema()" aria-label="Modo claro u oscuro" title="Tema: oscuro, claro, verde, rojo, dorado, morado">🎨</button><button id="updBtn" onclick="actualizar()">↻ Actualizar</button><div id="estadoLocal"></div></header>
 <div class="tabs" id="tabs"></div>
 <div class="bar"><input id="q" placeholder="🔎 Buscar título..."><div class="chips" id="chips"></div><div id="count" style="color:#999"></div></div>
 <div id="hero"></div><div id="grid"></div><button id="mas" onclick="limite+=120;render()">Mostrar más</button>
@@ -63,9 +63,28 @@ function irHome(){guardarNav();aplicarEstado({tipo:'Últimos Estrenos',genero:'T
 function irAtras(){if(modal.style.display=='block'){modal.style.display='none';return}let e=pilaNav.pop();if(e)aplicarEstado(e);else window.scrollTo(0,0)}
 
 // Actualizaciones: offline se ve todo lo cargado; con conexión baja fichas nuevas
+// Cache local de posters/banners nuevos (v2.4.9): los de Actualizar vienen de
+// internet; se guardan en el telefono (localStorage, tope ~3,2 MB, salen los
+// mas viejos) para verlos sin conexion. Si no cabe, queda la URL remota.
+let posterCache378={};try{posterCache378=JSON.parse(localStorage.getItem('posterCache378')||'{}')}catch(e){}
+let colaCache378=Promise.resolve();
+function guardarCache378(url,dataUrl,esPoster){
+try{
+let copia=Object.assign({},posterCache378);copia[url]=dataUrl;
+let txt=JSON.stringify(copia);
+while(txt.length>3200000){let claves=Object.keys(copia);let vieja=claves.find(c=>c!=url);if(!vieja)break;delete copia[vieja];txt=JSON.stringify(copia)}
+if(txt.length>3200000&&!esPoster)return false;
+localStorage.setItem('posterCache378',txt);posterCache378=copia;return true}catch(e){return false}}
+function cachearImagen378(url,esPoster,alGuardar){
+if(!url||!/^https?:/.test(url)||posterCache378[url])return;
+colaCache378=colaCache378.then(()=>fetch(url,{mode:'cors',cache:'force-cache'}).then(r=>{if(!r.ok)throw 0;return r.blob()})
+.then(b=>new Promise((res,rej)=>{let fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b)}))
+.then(dataUrl=>{if(guardarCache378(url,dataUrl,esPoster)){
+document.querySelectorAll('img').forEach(im=>{if(im.src==url)im.src=dataUrl});
+if(alGuardar)alGuardar(dataUrl)}}).catch(()=>{}))}
 function aplicarAdiciones(arr){let porClave={};DATA.forEach(x=>porClave[x.tipo+'|'+x.titulo.toLowerCase()+'|'+x.ano]=x);let n=0;
 let vistosEn={};try{vistosEn=JSON.parse(localStorage.getItem('estrenos378')||'{}')}catch(e){}
-for(let a of arr||[]){let k=a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2];
+for(let a0 of arr||[]){let a=a0.slice();if(a[5]&&posterCache378[a[5]])a[5]=posterCache378[a[5]];if(a[9]&&posterCache378[a[9]])a[9]=posterCache378[a[9]];let k=a[0]+'|'+String(a[1]).toLowerCase()+'|'+a[2];cachearImagen378(a0[5],true,d=>{let x=porClave[k];if(x)x.poster=d});cachearImagen378(a0[9],false,d=>{let x=porClave[k];if(x)x.banner=d});
 let ts=a[12]?Date.parse(a[12]):(vistosEn[k]||Date.now());if(isNaN(ts))ts=Date.now();if(ts>Date.now())ts=Date.now();
 if(!vistosEn[k]||a[12])vistosEn[k]=ts;
 if(porClave[k]){let x=porClave[k];if(x.nuevo){if(a[12])x.agregado=ts;let antes=x.poster;if(a[3])x.temporadas=a[3];if(a[4])x.genero=a[4];if(a[5])x.poster=a[5];if(a[6])x.sinopsis=a[6];if(a[7])x.calidad=a[7];if(a[8])x.audio=a[8];if(a[9])x.banner=a[9];if(a[10])x.alt=a[10];if(a[11]&&a[11].length)x.reparto=a[11];if(x.poster&&x.poster!=antes)n++}continue}
@@ -103,7 +122,7 @@ function verGuia(){box.innerHTML='<div class="dc guia"><h2>📖 Guía de uso</h2
 +'<li><b>Home / Regresar:</b> vuelve al inicio o a la pantalla anterior.</li>'
 +'<li><b>🟢 / 🔴:</b> bombillo de abierto o cerrado, lunes a sábado de 10:00 a.m. a 5:00 p.m.</li>'
 +'<li><b>🎨 Temas:</b> toca para cambiar entre oscuro, claro, verde, rojo, dorado y morado; queda guardado.</li>'
-+'<li><b>↻ Actualizar:</b> con internet baja las fichas nuevas. Sin internet ves todo el catálogo ya cargado.</li>'
++'<li><b>↻ Actualizar:</b> con internet baja las fichas nuevas. Sin internet ves todo el catálogo ya cargado, y los pósters nuevos quedan guardados en tu teléfono para verlos sin conexión.</li>'
 +'<li><b>Contador anónimo:</b> con internet la app avisa solo «estoy aquí» con un código al azar guardado en tu teléfono, sin nombre, sin número y sin contactos, para saber cuántos usan el catálogo.</li></ul>'
 +'<button class="act" onclick="modal.style.display=\'none\'">Cerrar</button></div>';modal.style.display='block';modal.scrollTop=0}
 function estadoLocal(){let d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;let abierto=dia>=1&&dia<=6&&h>=10&&h<17;
@@ -128,6 +147,49 @@ hit('activos-'+hoy(),'contador378-dia-'+hoy());
 var b=bloque();hit(b,'contador378-'+b)}
 avisar();setInterval(avisar,60000);
 window.addEventListener('online',avisar);
+// Panel privado del contador (v2.4.9): solo Gustavo. Tocar el logo 5 veces
+// seguidas abre la clave; sin clave no se ve ningun numero. La clave no va
+// escrita en el codigo, solo su huella.
+var toques=0,ultimoToque=0;
+function huella(s){var h=2166136261;var t='reyes378:'+s;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function getCont(clave){return fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+clave,{mode:'cors',cache:'no-store'})
+.then(function(r){if(r.status==404)return 0;if(!r.ok)throw 0;return r.json().then(function(j){return j.value})})
+.catch(function(){return null})}
+function bloqueEn(desfase){var t=Math.floor(Date.now()/300000)+desfase;var d=new Date(t*300000);
+return 'enlinea-'+d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')}
+function filaCont(etiqueta,valor){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid #333"><span style="font-size:17px">'+etiqueta+'</span><b style="font-size:30px;color:#f5c518">'+(valor===null?'—':valor)+'</b></div>'}
+window.verContador378=function(){
+box.innerHTML='<div class="dc"><h2>👑 Contador Reyes 378</h2><p class="meta">Leyendo…</p></div>';
+modal.style.display='block';modal.scrollTop=0;
+Promise.all([getCont('instalaciones'),getCont('activos-'+hoy()),getCont(bloqueEn(0)),getCont(bloqueEn(-1))]).then(function(v){
+box.innerHTML='<div class="dc"><h2>👑 Contador Reyes 378</h2>'
++filaCont('📱 Teléfonos con la app',v[0])
++filaCont('🟢 En línea ahora (aprox.)',v[2])
++filaCont('🕐 En línea, bloque anterior',v[3])
++filaCont('📅 Activos hoy',v[1])
++'<p class="meta" style="margin-top:12px">Solo cuentan los teléfonos con v2.4.8 o posterior que abran con internet. Tu teléfono también cuenta. «En línea» va por bloques de 5 minutos.</p>'
++'<button class="act" onclick="verContador378()">↻ Actualizar números</button>'
++'<button class="act" onclick="modal.style.display=\'none\'">Cerrar</button></div>';
+modal.scrollTop=0})};
+window.claveContador378=function(){
+var inp=document.getElementById('clave378');
+if(inp&&huella(inp.value.trim())===4291864327){verContador378()}
+else{var e=document.getElementById('claveError');if(e)e.textContent='Clave incorrecta.';if(inp){inp.value='';inp.focus()}}};
+function pedirClave(){
+box.innerHTML='<div class="dc"><h2>👑 Reyes 378</h2><p class="meta">Escribe tu clave para ver el contador.</p>'
++'<input id="clave378" type="password" inputmode="numeric" autocomplete="off" placeholder="Clave" style="margin:12px 0;text-align:center;font-size:22px;letter-spacing:4px">'
++'<p id="claveError" style="color:#ff3b30;min-height:20px;margin:0"></p>'
++'<button class="act" onclick="claveContador378()">Ver contador</button>'
++'<button class="act" onclick="modal.style.display=\'none\'">Cancelar</button></div>';
+modal.style.display='block';modal.scrollTop=0;
+var inp=document.getElementById('clave378');
+if(inp){inp.addEventListener('keydown',function(ev){if(ev.key==='Enter')claveContador378()});setTimeout(function(){inp.focus()},300)}}
+var logo=document.getElementById('logo378');
+if(logo)logo.addEventListener('click',function(){
+var ahora=Date.now();
+if(ahora-ultimoToque>3000)toques=0;
+ultimoToque=ahora;toques++;
+if(toques>=5){toques=0;pedirClave()}});
 }catch(e){}})();
 
 aplicarTema();chipsRender();render();
