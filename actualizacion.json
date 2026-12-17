@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-dos-mas-dos",
+ "version": "2026-12-16-avengers-doomsday-netflix",
  "adiciones": [
   [
    "Series",
@@ -23,7 +23,9 @@
     "Jason Day",
     "Consuelo Luzardo"
    ],
-   "2026-12-16"
+   "2026-12-16",
+   null,
+   1
   ],
   [
    "Películas",
@@ -46,7 +48,9 @@
     "Betti Pedrazzi",
     "Antonio Gerardi"
    ],
-   "2026-12-16"
+   "2026-12-16",
+   null,
+   1
   ],
   [
    "Películas",
@@ -142,7 +146,9 @@
     "Maya Ali",
     "Hamza Ali Abbasi"
    ],
-   "2026-12-16"
+   "2026-12-16",
+   null,
+   1
   ],
   [
    "Películas",
@@ -163,6 +169,34 @@
     "Sebastián Martínez",
     "Adriana Ozores",
     "Lina Castrillón"
+   ],
+   "2026-12-16"
+  ],
+  [
+   "Películas",
+   "Vengadores: Doomsday",
+   2026,
+   0,
+   "Acción, Ciencia ficción, Superhéroes",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/avengers-doomsday-poster.jpg",
+   "Quinta película de los Vengadores y parte de la Fase Seis del Universo Cinematográfico de Marvel. Héroes de tres universos distintos se ven arrastrados hacia una colisión mortal y enfrentan una amenaza existencial como ninguna otra: Victor von Doom, interpretado por Robert Downey Jr. Dirigida por Anthony y Joe Russo. Distribuidora: Walt Disney Studios Motion Pictures. Estreno en cines en diciembre de 2026.",
+   "Copia de Cine",
+   "Latino",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/avengers-doomsday-banner.jpg",
+   "Avengers: Doomsday",
+   [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Pedro Pascal",
+    "Paul Rudd",
+    "Anthony Mackie",
+    "Florence Pugh",
+    "Vanessa Kirby",
+    "Ebon Moss-Bachrach",
+    "Wyatt Russell",
+    "Channing Tatum",
+    "Simu Liu"
    ],
    "2026-12-16"
   ]
