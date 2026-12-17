@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "actualizado": "16/12/2026",
   "cats": [
     {
@@ -27,8 +27,8 @@
       "e": "🧀"
     },
     {
-      "n": "Líquidos",
-      "e": "🥤"
+      "n": "Bebidas y Licores",
+      "e": "🍾"
     }
   ],
   "items": [
@@ -82,7 +82,7 @@
     },
     {
       "n": "Refresco",
-      "c": "Líquidos",
+      "c": "Bebidas y Licores",
       "p": 0,
       "stock": 10,
       "s": 1,
