@@ -1,5 +1,5 @@
 {
- "version": "2026-12-17-corrige-calidad-idioma",
+ "version": "2026-12-17-elimina-4-titulos",
  "adiciones": [
   [
    "Series",
@@ -29,31 +29,6 @@
   ],
   [
    "Películas",
-   "Un equipo de campeones",
-   2026,
-   0,
-   "Comedia, Drama",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-poster.jpg",
-   "Marco, un entrenador de baloncesto impulsivo, pierde su trabajo y, tras un altercado con la policía, debe cumplir servicio comunitario entrenando a los Squinternati, un equipo de jóvenes neurodivergentes de una parroquia de la provincia de Bolonia. Lo que empieza como un castigo se convierte en una oportunidad de redimirse. Película italiana de Netflix, remake de Campeones.",
-   "1920x1080 FHD",
-   "Latino",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-banner.jpg",
-   "Campioni / The Champs",
-   [
-    "Alessandro Gassmann",
-    "Anna Ferzetti",
-    "Flaminia Pricolo",
-    "Francesco Brandi",
-    "Giuseppe Gandini",
-    "Betti Pedrazzi",
-    "Antonio Gerardi"
-   ],
-   "2026-12-16",
-   null,
-   1
-  ],
-  [
-   "Películas",
    "Guantanamera",
    2026,
    0,
@@ -75,80 +50,6 @@
     "Miriam Socarrás"
    ],
    "2026-12-16"
-  ],
-  [
-   "Películas",
-   "Yo soy Rocky",
-   2026,
-   0,
-   "Drama, Biográfico",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-poster.jpg",
-   "En los años setenta, un desconocido Sylvester Stallone, pobre y rechazado por Hollywood, escribe en pocos días el guion de Rocky y se niega a venderlo si no lo protagoniza él. Drama biográfico de Peter Farrelly sobre cómo nació la película de 1976.",
-   "1920x1080 FHD",
-   "Dual Audio",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-banner.jpg",
-   "I Play Rocky",
-   [
-    "Anthony Ippolito",
-    "AnnaSophia Robb",
-    "Stephan James",
-    "Matt Dillon",
-    "P.J. Byrne",
-    "Toby Kebbell",
-    "Tracy Letts",
-    "Jay Duplass"
-   ],
-   "2026-12-16"
-  ],
-  [
-   "Películas",
-   "La voz quebrada",
-   2026,
-   0,
-   "Documental",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/la-voz-quebrada-poster.jpg",
-   "En el verano de 1936, Federico García Lorca y Juan Ramírez de Lucas proyectaban abandonar España y empezar una nueva vida en México; semanas después Lorca fue asesinado. Noventa años más tarde, Manuel Menchón reconstruye aquella historia de amor a partir de los diarios, cartas y recuerdos que Juan conservó en secreto.",
-   "1920x1080 FHD",
-   "Castellano",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/la-voz-quebrada-banner.jpg",
-   "Lorca: Broken Voices",
-   [
-    "Álvaro Morte",
-    "Francesco Carril",
-    "Joaquín Notario",
-    "Pedro Casablanc",
-    "Verónica Sánchez",
-    "Víctor Clavijo",
-    "María Galiana",
-    "Alberto San Juan"
-   ],
-   "2026-12-16"
-  ],
-  [
-   "Series",
-   "Todo el amor que guardamos",
-   2026,
-   1,
-   "Drama, Romance",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/todo-el-amor-que-guardamos-poster.jpg",
-   "A lo largo de tres generaciones y tres países, seis parejas descubren cómo el amor, y las heridas que deja, se transmiten de una generación a la siguiente. Primera serie original pakistaní de Netflix, dirigida por Momina Duraid a partir de la novela de Farhat Ishtiaq.",
-   "1920x1080 FHD",
-   "Castellano",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/todo-el-amor-que-guardamos-banner.jpg",
-   "Jo Bachay Hain Sang Samait Lo",
-   [
-    "Fawad Khan",
-    "Mahira Khan",
-    "Sanam Saeed",
-    "Ahad Raza Mir",
-    "Iqra Aziz",
-    "Hania Aamir",
-    "Maya Ali",
-    "Hamza Ali Abbasi"
-   ],
-   "2026-12-16",
-   null,
-   1
   ],
   [
    "Películas",
@@ -236,6 +137,42 @@
    [
     "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-poster.jpg",
     "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-banner.jpg"
+   ]
+  ],
+  [
+   "Películas",
+   "Un equipo de campeones",
+   2026,
+   [
+    "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-poster.jpg",
+    "https://solidsneik.github.io/catalogo-reyes378/posters/campioni-banner.jpg"
+   ]
+  ],
+  [
+   "Películas",
+   "Yo soy Rocky",
+   2026,
+   [
+    "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-poster.jpg",
+    "https://solidsneik.github.io/catalogo-reyes378/posters/yo-soy-rocky-banner.jpg"
+   ]
+  ],
+  [
+   "Películas",
+   "La voz quebrada",
+   2026,
+   [
+    "https://solidsneik.github.io/catalogo-reyes378/posters/la-voz-quebrada-poster.jpg",
+    "https://solidsneik.github.io/catalogo-reyes378/posters/la-voz-quebrada-banner.jpg"
+   ]
+  ],
+  [
+   "Series",
+   "Todo el amor que guardamos",
+   2026,
+   [
+    "https://solidsneik.github.io/catalogo-reyes378/posters/todo-el-amor-que-guardamos-poster.jpg",
+    "https://solidsneik.github.io/catalogo-reyes378/posters/todo-el-amor-que-guardamos-banner.jpg"
    ]
   ]
  ],
