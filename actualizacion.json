@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-avengers-doomsday-netflix",
+ "version": "2026-12-16-elimina-dos-mas-dos",
  "adiciones": [
   [
    "Series",
@@ -152,28 +152,6 @@
   ],
   [
    "Películas",
-   "Dos + Dos",
-   2026,
-   0,
-   "Comedia, Romance",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-poster.jpg",
-   "Adrián y Julieta llevan diecisiete años casados y su matrimonio, modélico en apariencia, está desgastado por la rutina. Una cena con sus amigos Silvia y Tomás lo cambia todo: la pareja les confiesa que practica el intercambio y les propone sumarse. Entre celos, deseo y mucho humor, los cuatro pondrán a prueba los límites de su relación. Comedia española de Gracia Querejeta, versión de la argentina Dos más dos.",
-   "1920x1080 FHD",
-   "Castellano",
-   "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-banner.jpg",
-   "Dos más dos / 2+2",
-   [
-    "Diego Martín",
-    "Natalia Verbeke",
-    "Marta Hazas",
-    "Sebastián Martínez",
-    "Adriana Ozores",
-    "Lina Castrillón"
-   ],
-   "2026-12-16"
-  ],
-  [
-   "Películas",
    "Vengadores: Doomsday",
    2026,
    0,
@@ -199,6 +177,17 @@
     "Simu Liu"
    ],
    "2026-12-16"
+  ]
+ ],
+ "eliminados": [
+  [
+   "Películas",
+   "Dos + Dos",
+   2026,
+   [
+    "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-poster.jpg",
+    "https://solidsneik.github.io/catalogo-reyes378/posters/dos-mas-dos-banner.jpg"
+   ]
   ]
  ],
  "config": {
