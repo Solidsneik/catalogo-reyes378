@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Gran Piedra Gestión: punto de venta, inventario, caja y cierre del día. Panel privado del negocio.">
+<meta name="theme-color" content="#0047ab">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GP Gestión">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Gran Piedra Gestión</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Roboto,Arial,sans-serif;background:#eef2f7;color:#14213d;padding-bottom:78px}
+header{background:#0047ab;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:22px}header h1 span{color:#ffc220}
+header .sub{font-size:13px;opacity:.92;margin-top:2px}
+.unitbanner{position:relative;overflow:hidden;background:#0047ab;line-height:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.unitbanner img{width:100%;height:72px;object-fit:cover;display:block;animation:bannerPan 9s ease-in-out infinite alternate}
+.unitbanner:after{content:"";position:absolute;top:0;bottom:0;width:42%;left:-50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);animation:bannerShine 4.5s ease-in-out infinite}
+@keyframes bannerPan{from{transform:scale(1.03) translateX(-1.2%)}to{transform:scale(1.1) translateX(1.2%)}}
+@keyframes bannerShine{0%{left:-50%}55%,100%{left:115%}}
+.entrada{margin:0 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#fff}
+.entrada img{width:100%;height:190px;object-fit:cover;display:block}
+.entrada figcaption{padding:9px 12px;font-weight:800;color:#0047ab}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card .t{font-size:13px;color:#5b6b82}.card .v{font-size:24px;font-weight:800;margin-top:4px}
+.card .v small{font-size:13px;color:#5b6b82}
+.bigbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.bigbtn{border:0;border-radius:16px;padding:20px 10px;font-size:18px;font-weight:800;background:#ffc220;color:#14213d;cursor:pointer}
+.bigbtn.alt{background:#0047ab;color:#fff}
+h2{font-size:20px;margin:18px 0 10px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c6d2e0;border-radius:10px;font-size:16px;background:#fff}
+label{font-size:13px;color:#41526b;display:block;margin:10px 0 4px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;background:#0047ab;color:#fff;cursor:pointer}
+.btn.yellow{background:#ffc220;color:#14213d}.btn.green{background:#12805c}.btn.red{background:#c62828}
+.btn.gray{background:#e3eaf3;color:#14213d}.btn:disabled{opacity:.45}
+.btn.block{width:100%;margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.chip{flex:0 0 auto;border:2px solid #0047ab;color:#0047ab;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.chip.on{background:#0047ab;color:#fff}
+.pos{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.pos{grid-template-columns:1.6fr 1fr}.cartbox{position:sticky;top:86px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.prod{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;border:2px solid transparent}
+.prod:active{border-color:#ffc220}
+.prod .e{font-size:30px}
+.prod img.pimg{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:10px;display:block}
+.invprod{display:flex;gap:10px;align-items:center}
+.invprod .e{font-size:30px;width:52px;text-align:center;flex:0 0 auto}
+.photobtns{display:flex;gap:8px;margin:6px 0 4px}
+.photobtns button{flex:1}
+#photoPreview img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin-top:6px}.prod .n{font-weight:700;margin:4px 0}.prod .p{color:#0047ab;font-weight:800}
+.prod .s{font-size:12px;color:#5b6b82}.prod .s.low{color:#c62828;font-weight:700}
+.prod.out{opacity:.45}
+.cartbox{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.1);height:fit-content}
+.line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e6edf5}
+.line .nm{flex:1}.line .nm small{display:block;color:#5b6b82}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:10px;border:0;background:#e3eaf3;font-size:19px;font-weight:800;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-top:12px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e6edf5}
+.row b{text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;box-shadow:0 -2px 10px rgba(0,0,0,.15);z-index:30}
+nav button{flex:1;border:0;background:none;padding:9px 2px 11px;font-size:12px;font-weight:700;color:#5b6b82;cursor:pointer}
+nav button .i{display:block;font-size:21px}
+nav button.on{color:#0047ab}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+.sheet h3{margin:0 0 8px;font-size:20px}
+.paymethods{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.paymethods button{padding:13px 4px;border-radius:12px;border:2px solid #c6d2e0;background:#fff;font-weight:800;cursor:pointer}
+.paymethods button.on{border-color:#0047ab;background:#e8f0fc;color:#0047ab}
+.change{font-size:26px;font-weight:900;color:#12805c;text-align:center;margin:12px 0}
+.warn{background:#fff3cd;border:1px solid #ffc220;border-radius:12px;padding:12px;margin:12px 0}
+.bad{background:#fde8e8;border-color:#e57373}
+.ok{background:#e2f4ec;border:1px solid #57b58c;border-radius:12px;padding:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:10px;border-bottom:1px solid #e6edf5;text-align:left;font-size:14px}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;background:#e8f0fc;color:#0047ab;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.tag.red{background:#fde8e8;color:#c62828}.tag.green{background:#e2f4ec;color:#12805c}
+.muted{color:#5b6b82;font-size:13px}
+.flex{display:flex;gap:8px}.flex>*{flex:1}
+#lock{position:fixed;inset:0;background:#0047ab;color:#fff;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock .box{width:100%;max-width:360px;text-align:center}
+#lock h1{font-size:30px;margin:0}#lock h1 span{color:#ffc220}
+#lock input{text-align:center;font-size:26px;letter-spacing:8px;margin:14px 0}
+.hidden{display:none!important}
+.headrow{display:flex;align-items:flex-start;gap:10px}.headrow .titles{flex:1;min-width:0}
+.themebtn{flex:0 0 auto;border:0;border-radius:50%;width:46px;height:46px;background:rgba(255,255,255,.22);font-size:23px;cursor:pointer}
+.rolebtn{flex:0 0 auto;border:0;border-radius:999px;padding:11px 13px;background:#ffc220;color:#14213d;font-size:14px;font-weight:900;cursor:pointer;white-space:nowrap}
+@media(max-width:560px){.rolebtn{padding:10px 9px;font-size:13px}header h1{font-size:19px}}
+#themeMenu{position:fixed;top:74px;right:12px;z-index:60;background:#fff;color:#14213d;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:10px;width:218px;display:none}
+#themeMenu.open{display:block}
+#themeMenu h3{margin:2px 6px 8px;font-size:15px}
+#themeMenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:11px 8px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;text-align:left;color:#14213d}
+#themeMenu button.on{background:#e8f0fc}
+#themeMenu .dot{width:24px;height:24px;border-radius:50%;flex:0 0 auto;border:2px solid rgba(0,0,0,.15)}
+#themeMenu .check{margin-left:auto;color:#12805c;font-weight:900}
+body.t-verde header,body.t-verde .unitbanner,body.t-verde .bigbtn.alt,body.t-verde .btn,body.t-verde .chip.on,body.t-verde #lock{background:#0b6e2f}
+body.t-verde .entrada figcaption,body.t-verde .prod .p,body.t-verde nav button.on,body.t-verde .chip{color:#0b6e2f}
+body.t-verde .chip{border-color:#0b6e2f}
+body.t-rojo header,body.t-rojo .unitbanner,body.t-rojo .bigbtn.alt,body.t-rojo .btn,body.t-rojo .chip.on,body.t-rojo #lock{background:#b71c1c}
+body.t-rojo .entrada figcaption,body.t-rojo .prod .p,body.t-rojo nav button.on,body.t-rojo .chip{color:#b71c1c}
+body.t-rojo .chip{border-color:#b71c1c}
+body.t-morado header,body.t-morado .unitbanner,body.t-morado .bigbtn.alt,body.t-morado .btn,body.t-morado .chip.on,body.t-morado #lock{background:#5e35b1}
+body.t-morado .entrada figcaption,body.t-morado .prod .p,body.t-morado nav button.on,body.t-morado .chip{color:#5e35b1}
+body.t-morado .chip{border-color:#5e35b1}
+body.t-dorado header,body.t-dorado .unitbanner,body.t-dorado .bigbtn.alt,body.t-dorado .btn,body.t-dorado .chip.on,body.t-dorado #lock{background:#6d4c00}
+body.t-dorado .entrada figcaption,body.t-dorado .prod .p,body.t-dorado nav button.on,body.t-dorado .chip{color:#8d6e00}
+body.t-dorado .chip{border-color:#8d6e00}
+body.t-oscuro{background:#10131a;color:#f1f3f6}
+body.t-oscuro header,body.t-oscuro .unitbanner,body.t-oscuro #lock{background:#05070c}
+body.t-oscuro .card,body.t-oscuro .cartbox,body.t-oscuro .prod,body.t-oscuro .entrada,body.t-oscuro table,body.t-oscuro .sheet,body.t-oscuro #themeMenu{background:#1d2330;color:#f1f3f6}
+body.t-oscuro #themeMenu button{color:#f1f3f6}body.t-oscuro #themeMenu button.on{background:#39435a}
+body.t-oscuro nav{background:#05070c}body.t-oscuro nav button{color:#aeb8c8}body.t-oscuro nav button.on{color:#ffc220}
+body.t-oscuro input,body.t-oscuro select,body.t-oscuro textarea,body.t-oscuro .chip,body.t-oscuro .paymethods button{background:#121722;color:#f1f3f6;border-color:#39435a}
+body.t-oscuro .chip.on{background:#ffc220;color:#14213d;border-color:#ffc220}
+body.t-oscuro .muted,body.t-oscuro .card .t,body.t-oscuro .prod .s{color:#aeb8c8}
+body.t-oscuro .entrada figcaption,body.t-oscuro .prod .p{color:#ffc220}
+body.t-oscuro .line,body.t-oscuro .row,body.t-oscuro td,body.t-oscuro th{border-bottom-color:#39435a}
+body.t-oscuro pre{background:#121722;color:#f1f3f6}
+pre{white-space:pre-wrap;background:#f4f7fb;border-radius:12px;padding:12px;font-size:14px}
+
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+nav{padding-bottom:env(safe-area-inset-bottom)}
+.iosinstall{margin:0 0 14px;padding:13px;border-radius:14px;background:#fff8e1;border:2px solid #ffc220;color:#14213d;font-size:14px;line-height:1.45;text-align:left}
+.iosinstall b{color:#0047ab}
+</style></head><body>
+
+<div id="lock"><div class="box">
+<div class="iosinstall" id="iosInstall" style="display:none">📱 <b>Instálala en tu iPhone:</b> toca <b>Compartir</b> ⬆️ abajo en Safari y elige <b>«Añadir a pantalla de inicio»</b>. Queda con su icono, como una aplicación. Trabaja siempre dentro de la app instalada, porque el iPhone guarda los datos de Safari y de la app por separado.</div>
+<div style="font-size:52px">🧾</div>
+<h1>Mercadito <span>GRAN PIEDRA</span></h1>
+<p>Gestión y punto de venta<br><small>Panel privado del negocio</small></p>
+<p id="lockMode" style="font-weight:900;color:#ffc220"></p>
+<div class="flex">
+<button class="btn yellow" id="roleOwner" onclick="setRole('owner')">👩‍💼 Dueña</button>
+<button class="btn gray" id="roleSeller" onclick="setRole('seller')">🧑 Dependiente</button>
+</div>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN">
+<button class="btn yellow block" id="unlockBtn" onclick="unlock()">Entrar</button>
+<button class="btn gray block hidden" id="cancelSwitchBtn" onclick="cancelSwitch()">Cancelar</button>
+<p id="lockErr" style="color:#ffd7d7;font-weight:700"></p>
+</div></div>
+
+<header><div class="headrow"><div class="titles">
+<h1>Mercadito <span>GRAN PIEDRA</span> · Gestión</h1>
+<div class="sub" id="headSub">Punto de venta e inventario</div>
+</div><button class="rolebtn" id="switchRoleBtn" style="display:none" onclick="switchRole()" title="Cambiar entre Dueña y Dependiente">🔄 Cambiar</button><button class="themebtn" id="themeBtn" onclick="toggleThemeMenu(event)" title="Cambiar tema" aria-label="Cambiar tema">🎨</button></div>
+</header>
+<div id="themeMenu"><h3>🎨 Tema de la aplicación</h3><div id="themeOpts"></div></div>
+<div class="unitbanner"><img src="banner-nombre.jpg" alt="Mercadito Gran Piedra"></div>
+
+<div class="wrap" id="app"></div>
+
+<nav id="nav">
+<button data-v="home" onclick="go('home')"><span class="i">🏠</span>Inicio</button>
+<button data-v="sell" onclick="go('sell')"><span class="i">🛒</span>Vender</button>
+<button data-v="inv" onclick="go('inv')"><span class="i">📦</span>Inventario</button>
+<button data-v="cash" onclick="go('cash')"><span class="i">💵</span>Caja</button>
+<button data-v="rep" data-owner-only="1" onclick="go('rep')"><span class="i">📊</span>Reportes</button>
+<button data-v="cfg" data-owner-only="1" onclick="go('cfg')"><span class="i">⚙️</span>Ajustes</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+var CATS=[["Alimentos","🥫"],["Aseo","🧼"],["Cárnicos","🥩"],["Confituras","🍬"],["Perfumería","🌸"],["Belleza y Cosméticos","💄"],["Lácteos","🧀"],["Bebidas y Licores","🍾"]];
+function seed(){return {
+ pinOwner:"1234",pinSeller:"1111",
+ products:[
+  {id:1,n:"Azúcar (lb)",c:"Alimentos",e:"🥫",p:250,cost:170,stock:100,u:"lb"},
+  {id:2,n:"Aceite",c:"Alimentos",e:"🫒",p:1100,cost:800,stock:36,u:"u"},
+  {id:3,n:"Jabón de baño",c:"Aseo",e:"🧼",p:350,cost:220,stock:48,u:"u"},
+  {id:4,n:"Detergente",c:"Aseo",e:"🧺",p:900,cost:600,stock:30,u:"u"},
+  {id:5,n:"Pollo (lb)",c:"Cárnicos",e:"🍗",p:450,cost:320,stock:60,u:"lb"},
+  {id:6,n:"Picadillo (lb)",c:"Cárnicos",e:"🥩",p:380,cost:260,stock:40,u:"lb"},
+  {id:7,n:"Caramelos",c:"Confituras",e:"🍬",p:50,cost:25,stock:200,u:"u"},
+  {id:8,n:"Galletas",c:"Confituras",e:"🍪",p:250,cost:150,stock:80,u:"u"},
+  {id:9,n:"Perfume",c:"Perfumería",e:"🌸",p:2500,cost:1600,stock:12,u:"u"},
+  {id:10,n:"Desodorante",c:"Perfumería",e:"🧴",p:700,cost:450,stock:25,u:"u"},
+  {id:11,n:"Labial",c:"Belleza y Cosméticos",e:"💄",p:600,cost:350,stock:18,u:"u"},
+  {id:12,n:"Queso (lb)",c:"Lácteos",e:"🧀",p:1200,cost:850,stock:20,u:"lb"},
+  {id:13,n:"Leche",c:"Lácteos",e:"🥛",p:800,cost:550,stock:24,u:"u"},
+  {id:14,n:"Refresco",c:"Bebidas y Licores",e:"🥤",p:300,cost:190,stock:72,u:"u"},
+  {id:15,n:"Cerveza",c:"Bebidas y Licores",e:"🍺",p:350,cost:230,stock:48,u:"u"},
+  {id:16,n:"Ron",c:"Bebidas y Licores",e:"🍾",p:1800,cost:1200,stock:10,u:"u"}
+ ],
+ sales:[],expenses:[],closes:[],day:null,openings:{},nextId:17,nextSale:1
+}}
+var db;try{db=JSON.parse(localStorage.getItem("granPiedraGestion")||"null")}catch(e){}
+if(!db||!db.products){db=seed();save()}
+if(!db.sales)db.sales=[];if(!db.expenses)db.expenses=[];if(!db.closes)db.closes=[];
+if(!db.openings)db.openings={};
+delete db.invVersion;delete db.invUpdatedAt;delete db.invBase;delete db.invUrl;
+if("trialEnds" in db||"subEnds" in db){delete db.trialEnds;delete db.subEnds;save()}
+if(db.day&&db.day.date&&db.openings[db.day.date]==null)db.openings[db.day.date]=db.day.opening||0;
+function save(){try{localStorage.setItem("granPiedraGestion",JSON.stringify(db));return true}catch(e){alert("No se pudo guardar: el teléfono se quedó sin espacio para la app. Borra alguna foto de producto o haz una copia de seguridad.");return false}}
+var role="owner",activeRole="",switchingRole=false,view="home",cart={},catFilter="Todos",search="",payMethod="efectivo",pendingImg="",photoTargetId=0,reviewDay="";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+Number(n||0).toLocaleString("es-CU",{maximumFractionDigits:2})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(t){return new Date(t).toLocaleDateString("es-CU")+" "+new Date(t).toLocaleTimeString("es-CU",{hour:"2-digit",minute:"2-digit"})}
+function prod(id){return db.products.filter(function(p){return p.id==id})[0]}
+function prodThumb(p){return p.img?'<img class="thumb" src="'+p.img+'" alt="">':'<span class="e">'+p.e+"</span>"}
+var THEMES=[["azul","Azul","#0047ab"],["verde","Verde","#0b6e2f"],["rojo","Rojo","#b71c1c"],["morado","Morado","#5e35b1"],["dorado","Dorado","#c99700"],["oscuro","Oscuro","#10131a"]];
+var theme="azul";try{theme=localStorage.getItem("granPiedraGestionTema")||"azul"}catch(e){}
+function applyTheme(){
+ document.body.className=theme=="azul"?"":"t-"+theme;
+ $("themeOpts").innerHTML=THEMES.map(function(t){
+  return '<button class="'+(t[0]==theme?"on":"")+'" onclick="setTheme(\''+t[0]+'\')"><span class="dot" style="background:'+t[2]+'"></span>'+t[1]+(t[0]==theme?'<span class="check">✓</span>':"")+"</button>"}).join("");
+}
+function setTheme(t){theme=t;try{localStorage.setItem("granPiedraGestionTema",t)}catch(e){}applyTheme();$("themeMenu").className=""}
+function toggleThemeMenu(ev){if(ev)ev.stopPropagation();var m=$("themeMenu");m.className=m.className=="open"?"":"open"}
+document.addEventListener("click",function(ev){
+ var m=$("themeMenu");
+ if(m&&m.className=="open"&&!m.contains(ev.target)&&ev.target.id!="themeBtn")m.className="";
+});
+applyTheme();
+function setRole(r){role=r;$("roleOwner").className="btn "+(r=="owner"?"yellow":"gray");$("roleSeller").className="btn "+(r=="seller"?"yellow":"gray");$("pin").focus()}
+function updateNav(){
+ var bs=document.querySelectorAll("#nav button[data-owner-only]");
+ for(var i=0;i<bs.length;i++)bs[i].style.display=role=="owner"?"":"none";
+}
+function roleName(r){return r=="owner"?"Dueña":"Dependiente"}
+function updateRoleUI(){
+ updateNav();
+ $("headSub").textContent=roleName(role)+" · "+new Date().toLocaleDateString("es-CU")+" · funciona sin internet";
+ var b=$("switchRoleBtn");
+ b.style.display=activeRole?"":"none";
+ b.textContent=role=="owner"?"🧑 Dependiente":"👩‍💼 Dueña";
+ b.title="Cambiar a "+roleName(role=="owner"?"seller":"owner");
+ b.setAttribute("aria-label",b.title);
+}
+function unlock(){
+ var pin=$("pin").value;
+ if(pin!==(role=="owner"?db.pinOwner:db.pinSeller)){$("lockErr").textContent="PIN incorrecto";return}
+ activeRole=role;switchingRole=false;
+ $("pin").value="";$("lockErr").textContent="";$("lockMode").textContent="";
+ $("cancelSwitchBtn").className="btn gray block hidden";
+ $("unlockBtn").textContent="Entrar";
+ $("lock").style.display="none";
+ updateRoleUI();
+ go("home");
+}
+function switchRole(){
+ if(!activeRole)return;
+ var target=activeRole=="owner"?"seller":"owner";
+ switchingRole=true;
+ $("themeMenu").className="";closeModal();
+ $("lockMode").textContent="Cambiar a "+roleName(target)+" · pon su PIN";
+ $("unlockBtn").textContent="Entrar como "+roleName(target);
+ var c=$("cancelSwitchBtn");
+ c.textContent="Cancelar y seguir como "+roleName(activeRole);
+ c.className="btn gray block";
+ $("pin").value="";$("lockErr").textContent="";
+ $("lock").style.display="flex";
+ setRole(target);
+}
+function cancelSwitch(){
+ if(!switchingRole||!activeRole)return;
+ role=activeRole;switchingRole=false;
+ $("pin").value="";$("lockErr").textContent="";$("lockMode").textContent="";
+ $("cancelSwitchBtn").className="btn gray block hidden";
+ $("unlockBtn").textContent="Entrar";
+ $("lock").style.display="none";
+ updateRoleUI();
+ go(view);
+}
+function go(v){
+ if(role=="seller"&&(v=="rep"||v=="cfg"||v=="review")){alert("Esta parte es solo para la dueña.");return}
+ view=v;
+ var bs=document.querySelectorAll("#nav button");
+ for(var i=0;i<bs.length;i++)bs[i].className=(bs[i].dataset.v==v||(v=="review"&&bs[i].dataset.v=="cash"))?"on":"";
+ window.scrollTo(0,0);
+ ({home:vHome,sell:vSell,inv:vInv,cash:vCash,rep:vRep,cfg:vCfg,review:vReview})[v]();
+}
+function salesOn(day){return db.sales.filter(function(s){return !s.cancelled&&s.day==day})}
+function sumSales(list){var t={total:0,cash:0,transfer:0,profit:0,n:list.length};
+ list.forEach(function(s){t.total+=s.total;t.cash+=s.cashPart;t.transfer+=s.transferPart;
+  s.lines.forEach(function(l){t.profit+=(l.p-(l.cost||0))*l.q})});return t}
+function expensesOn(day){return db.expenses.filter(function(x){return x.day==day})}
+function openingFor(day){
+ if(db.openings&&db.openings[day]!=null)return Number(db.openings[day])||0;
+ return db.day&&db.day.date==day?Number(db.day.opening)||0:0;
+}
+function expectedCashFor(day,opening){
+ var open=opening==null?openingFor(day):Number(opening)||0;
+ var s=sumSales(salesOn(day)),ex=expensesOn(day).reduce(function(a,x){return a+x.amount},0);
+ return open+s.cash-ex;
+}
+function expectedCash(){return expectedCashFor(today())}
+function closeFor(day){return db.closes.filter(function(c){return c.day==day})[0]}
+function dayNeedsClose(day){
+ var c=closeFor(day);if(!c)return true;
+ return db.sales.some(function(s){return s.day==day&&!s.cancelled&&s.t>c.t})||
+        db.expenses.some(function(x){return x.day==day&&(x.t||0)>c.t});
+}
+function daysWithActivity(){
+ var seen={},out=[];
+ function add(d){if(d&&!seen[d]){seen[d]=1;out.push(d)}}
+ db.sales.forEach(function(s){if(!s.cancelled)add(s.day)});
+ db.expenses.forEach(function(x){add(x.day)});
+ Object.keys(db.openings||{}).forEach(add);
+ if(db.day)add(db.day.date);
+ add(today());
+ return out.sort();
+}
+function unclosedDays(){return daysWithActivity().filter(dayNeedsClose)}
+function fmtDay(day){
+ var a=String(day).split("-");
+ if(a.length!=3)return day;
+ return new Date(Number(a[0]),Number(a[1])-1,Number(a[2]))
+   .toLocaleDateString("es-CU",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function lowStock(){return db.products.filter(function(p){return p.stock<=5})}
+function vHome(){
+ var s=sumSales(salesOn(today())),low=lowStock();
+ $("app").innerHTML=
+ '<figure class="entrada"><img src="entrada.jpg" alt="Entrada del Mercadito Gran Piedra"><figcaption>📍 Nuestra entrada · Mercadito Gran Piedra</figcaption></figure>'+
+ '<div class="cards">'+
+ '<div class="card"><div class="t">Ventas de hoy</div><div class="v">'+money(s.total)+'</div><div class="muted">'+s.n+' venta(s)</div></div>'+
+ '<div class="card"><div class="t">Efectivo en caja (esperado)</div><div class="v">'+money(expectedCash())+'</div></div>'+
+ '<div class="card"><div class="t">Transferencias hoy</div><div class="v">'+money(s.transfer)+'</div></div>'+
+ '<div class="card"><div class="t">Poco stock</div><div class="v">'+low.length+' <small>producto(s)</small></div></div>'+
+ '</div>'+
+ '<div class="bigbtns"><button class="bigbtn" onclick="go(\'sell\')">🛒 Vender</button>'+
+ '<button class="bigbtn alt" onclick="go(\'cash\')">💵 Caja y cierre del día</button>'+
+ '<button class="bigbtn alt" onclick="go(\'inv\')">📦 Inventario</button>'+
+ (role=="owner"?'<button class="bigbtn alt" onclick="go(\'rep\')">📊 Reportes</button>':"")+'</div>'+
+ (low.length?'<h2>⚠️ Reponer pronto</h2><div class="card">'+low.map(function(p){return '<div class="row"><span>'+p.e+" "+esc(p.n)+'</span><b>'+p.stock+" "+esc(p.u)+"</b></div>"}).join("")+"</div>":"");
+}
+/* ---------- VENDER ---------- */
+function cartLines(){return Object.keys(cart).map(function(id){var p=prod(id);return{id:p.id,n:p.n,e:p.e,p:p.p,cost:p.cost||0,q:cart[id],u:p.u}})}
+function cartTotal(){return cartLines().reduce(function(a,l){return a+l.p*l.q},0)}
+function vSell(){
+ var chips=["Todos"].concat(CATS.map(function(c){return c[0]}));
+ var list=db.products.filter(function(p){
+   return (catFilter=="Todos"||p.c==catFilter)&&p.n.toLowerCase().indexOf(search.toLowerCase())>=0});
+ var lines=cartLines();
+ $("app").innerHTML='<h2>🛒 Vender</h2>'+
+ '<input placeholder="🔎 Buscar producto…" value="'+esc(search)+'" oninput="search=this.value;vSellKeep()">'+
+ '<div class="chips">'+chips.map(function(c){return '<button class="chip '+(catFilter==c?"on":"")+'" onclick="catFilter=\''+c.replace(/'/g,"\\'")+'\';vSell()">'+esc(c)+"</button>"}).join("")+"</div>"+
+ '<div class="pos"><div class="grid">'+
+ list.map(function(p){
+   return '<div class="prod '+(p.stock<=0?"out":"")+'" onclick="addCart('+p.id+')">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="">':'<div class="e">'+p.e+'</div>')+'<div class="n">'+esc(p.n)+'</div><div class="p">'+money(p.p)+'</div><div class="s '+(p.stock<=5?"low":"")+'">'+(p.stock<=0?"Agotado":"Quedan "+p.stock+" "+esc(p.u))+"</div></div>"}).join("")+
+ '</div><div class="cartbox"><h3 style="margin-top:0">🧾 Compra actual</h3>'+
+ (lines.length?lines.map(function(l){
+   return '<div class="line"><div class="nm">'+l.e+" "+esc(l.n)+"<small>"+money(l.p)+" × "+l.q+"</small></div>"+
+   '<div class="qty"><button onclick="chgQty('+l.id+',-1)">−</button><b>'+l.q+'</b><button onclick="chgQty('+l.id+',1)">+</button></div>'+
+   "<b>"+money(l.p*l.q)+"</b></div>"}).join("")
+  :'<p class="muted">Toca un producto para sumarlo a la compra.</p>')+
+ '<div class="tot"><span>Total</span><span>'+money(cartTotal())+"</span></div>"+
+ '<button class="btn green block" '+(lines.length?"":"disabled")+' onclick="openPay()">💰 Cobrar</button>'+
+ (lines.length?'<button class="btn gray block" onclick="cart={};vSell()">Vaciar</button>':"")+
+ "</div></div>";
+}
+function vSellKeep(){var v=search;vSell();var i=document.querySelector("#app input");i.focus();i.setSelectionRange(v.length,v.length)}
+function addCart(id){var p=prod(id);if(p.stock<=0){alert("Producto agotado.");return}
+ if((cart[id]||0)+1>p.stock){alert("Solo quedan "+p.stock+" "+p.u+" en stock.");return}
+ cart[id]=(cart[id]||0)+1;vSell()}
+function chgQty(id,d){var p=prod(id);cart[id]=(cart[id]||0)+d;
+ if(cart[id]>p.stock){cart[id]=p.stock;alert("Solo quedan "+p.stock+" en stock.")}
+ if(cart[id]<=0)delete cart[id];vSell()}
+function openPay(){payMethod="efectivo";renderPay()}
+function renderPay(){
+ var total=cartTotal();
+ $("sheet").innerHTML="<h3>💰 Cobrar "+money(total)+"</h3>"+
+ '<div class="paymethods">'+
+ ["efectivo","transferencia","mixto"].map(function(m){
+   return '<button class="'+(payMethod==m?"on":"")+'" onclick="payMethod=\''+m+'\';renderPay()">'+(m=="efectivo"?"💵 Efectivo":m=="transferencia"?"📲 Transferencia":"🔀 Mixto")+"</button>"}).join("")+"</div>"+
+ (payMethod!="transferencia"?'<label>Dinero recibido en efectivo</label><input id="received" type="number" inputmode="decimal" placeholder="0" oninput="calcChange()">':"")+
+ (payMethod=="mixto"?'<label>Parte por transferencia</label><input id="transferPart" type="number" inputmode="decimal" placeholder="0" oninput="calcChange()">':"")+
+ '<div class="change" id="changeBox"></div>'+
+ '<button class="btn green block" id="confirmBtn" onclick="confirmSale()">✅ Confirmar venta</button>'+
+ '<button class="btn gray block" onclick="closeModal()">Cancelar</button>';
+ $("modal").className="modal open";calcChange();
+}
+function payParts(){
+ var total=cartTotal(),cash=0,transfer=0,received=0;
+ if(payMethod=="efectivo"){received=Number(($("received")||{}).value)||0;cash=total}
+ else if(payMethod=="transferencia"){transfer=total;received=total}
+ else{transfer=Math.min(Number(($("transferPart")||{}).value)||0,total);
+      received=Number(($("received")||{}).value)||0;cash=total-transfer}
+ return{total:total,cash:cash,transfer:transfer,received:received,change:received-cash};
+}
+function calcChange(){var p=payParts(),b=$("changeBox"),btn=$("confirmBtn");if(!b)return;
+ if(payMethod=="transferencia"){b.textContent="📲 Transferencia: "+money(p.total);btn.disabled=false;return}
+ if(p.change<0){b.style.color="#c62828";b.textContent="Faltan "+money(-p.change);btn.disabled=true}
+ else{b.style.color="#12805c";b.textContent="Cambio: "+money(p.change);btn.disabled=false}}
+function confirmSale(){
+ var p=payParts(),lines=cartLines();if(!lines.length||p.change<0)return;
+ lines.forEach(function(l){prod(l.id).stock-=l.q});
+ var sale={id:db.nextSale++,t:Date.now(),day:today(),lines:lines,total:p.total,
+   cashPart:p.cash,transferPart:p.transfer,received:p.received,change:p.change,
+   method:payMethod,by:role=="owner"?"Dueña":"Dependiente",cancelled:false};
+ db.sales.push(sale);cart={};save();
+ var txt="Mercadito Gran Piedra\nVenta #"+sale.id+" · "+fmtDate(sale.t)+"\n"+
+  lines.map(function(l){return l.q+" × "+l.n+" — "+money(l.p*l.q)}).join("\n")+
+  "\nTotal: "+money(sale.total)+"\nPago: "+sale.method+
+  (sale.change>0?"\nCambio: "+money(sale.change):"");
+ $("sheet").innerHTML="<h3>✅ Venta #"+sale.id+" guardada</h3><pre>"+esc(txt)+"</pre>"+
+ '<a class="btn green block" style="display:block;text-align:center;text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar ticket por WhatsApp</a>'+
+ '<button class="btn block" onclick="closeModal();vSell()">Nueva venta</button>';
+}
+function closeModal(){$("modal").className="modal"}
+
+/* ---------- INVENTARIO ---------- */
+function vInv(){
+ $("app").innerHTML="<h2>📦 Inventario</h2>"+
+ (role=="owner"?'<button class="btn yellow block" onclick="editProduct(0)">➕ Agregar producto</button>'+
+ '<p class="muted">Con 📷 tomas la foto del producto con la cámara y queda guardada en esa fila. También puedes ponerla al agregar o editar el producto.</p>'+
+ '<input id="row-camera" type="file" accept="image/*" capture="environment" style="display:none" onchange="readProdImg(this)">':"")+
+ '<div style="height:10px"></div><table><tr><th>Producto</th><th class="r">Precio</th><th class="r">Stock</th><th></th></tr>'+
+ db.products.map(function(p){
+  return '<tr><td><div class="invprod">'+prodThumb(p)+"<div><b>"+esc(p.n)+"</b><br><span class='muted'>"+esc(p.c)+(role=="owner"&&p.cost?" · costo "+money(p.cost):"")+"</span></div></div></td>"+
+  '<td class="r">'+money(p.p)+'</td><td class="r">'+(p.stock<=5?'<span class="tag red">'+p.stock+"</span>":p.stock)+" "+esc(p.u)+"</td>"+
+  '<td class="r"><button class="btn gray" style="padding:8px 10px" onclick="stockIn('+p.id+')">➕ Entrada</button> '+
+  (role=="owner"?'<button class="btn gray" style="padding:8px 10px" onclick="photoForProduct('+p.id+')" title="Tomar foto del producto">📷</button> '+
+  '<button class="btn gray" style="padding:8px 10px" onclick="editProduct('+p.id+')">✏️</button>':"")+"</td></tr>"}).join("")+
+ "</table><p class='muted'>Valor del inventario a precio de venta: <b>"+
+ money(db.products.reduce(function(a,p){return a+p.p*p.stock},0))+"</b></p>";
+}
+function stockIn(id){var p=prod(id);
+ var q=prompt("Entrada de mercancía: ¿cuántos "+p.u+" entraron de "+p.n+"?","0");
+ q=Number(q);if(!q||q<=0)return;p.stock+=q;save();vInv();
+ alert("Stock actualizado: quedan "+p.stock+" "+p.u+" de "+p.n+".")}
+function editProduct(id){
+ var p=id?prod(id):{n:"",c:"Alimentos",e:"📦",p:0,cost:0,stock:0,u:"u",img:""};
+ pendingImg=p.img||"";photoTargetId=0;
+ $("sheet").innerHTML="<h3>"+(id?"✏️ Editar":"➕ Nuevo")+" producto</h3>"+
+ '<label>Nombre</label><input id="f_n" value="'+esc(p.n)+'">'+
+ '<label>Categoría</label><select id="f_c">'+CATS.map(function(c){return '<option '+(p.c==c[0]?"selected":"")+">"+c[0]+"</option>"}).join("")+"</select>"+
+ '<div class="flex"><div><label>Precio de venta</label><input id="f_p" type="number" inputmode="decimal" value="'+p.p+'"></div>'+
+ '<div><label>Precio de costo</label><input id="f_cost" type="number" inputmode="decimal" value="'+(p.cost||0)+'"></div></div>'+
+ '<div class="flex"><div><label>Stock</label><input id="f_stock" type="number" inputmode="decimal" value="'+p.stock+'"></div>'+
+ '<div><label>Unidad (u, lb, kg…)</label><input id="f_u" value="'+esc(p.u)+'"></div></div>'+
+ '<label>Emoji (si no tiene foto)</label><input id="f_e" value="'+esc(p.e)+'">'+
+ '<label>📷 Foto del producto</label>'+
+ '<div class="photobtns"><button type="button" class="btn yellow" onclick="document.getElementById(\'f-camera\').click()">📷 Tomar foto ahora</button>'+
+ '<button type="button" class="btn gray" onclick="document.getElementById(\'f-gallery\').click()">🖼️ De la galería</button></div>'+
+ '<input id="f-camera" type="file" accept="image/*" capture="environment" style="display:none" onchange="readProdImg(this)">'+
+ '<input id="f-gallery" type="file" accept="image/*" style="display:none" onchange="readProdImg(this)">'+
+ '<div id="photoPreview"></div>'+
+ '<button class="btn green block" onclick="saveProduct('+id+')">Guardar</button>'+
+ (id?'<button class="btn red block" onclick="delProduct('+id+')">Borrar producto</button>':"")+
+ '<button class="btn gray block" onclick="closeModal()">Cancelar</button>';
+ $("modal").className="modal open";updatePhotoPreview();
+}
+function updatePhotoPreview(){
+ var box=$("photoPreview");if(!box)return;
+ box.innerHTML=pendingImg?'<img src="'+pendingImg+'" alt="Foto del producto">'+
+  '<button type="button" class="btn gray block" onclick="pendingImg=\'\';updatePhotoPreview()">Quitar foto</button>'
+  :'<p class="muted">Sin foto todavía: se mostrará el emoji.</p>';
+}
+function photoForProduct(id){photoTargetId=id;var i=$("row-camera");if(i)i.click()}
+function readProdImg(input){
+ var f=input.files&&input.files[0];input.value="";
+ if(!f){photoTargetId=0;return}
+ var r=new FileReader();
+ r.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var c=document.createElement("canvas"),m=560,s=Math.min(1,m/Math.max(img.width,img.height));
+   c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   var data=c.toDataURL("image/jpeg",0.78);
+   if(photoTargetId){
+    var p=prod(photoTargetId);photoTargetId=0;
+    if(p){p.img=data;if(save()){vInv();alert("📷 Foto guardada en "+p.n+".")}}
+   }else{pendingImg=data;updatePhotoPreview()}
+  };
+  img.onerror=function(){photoTargetId=0;alert("No se pudo leer esa foto. Inténtalo otra vez.")};
+  img.src=r.result;
+ };
+ r.onerror=function(){photoTargetId=0;alert("No se pudo leer esa foto. Inténtalo otra vez.")};
+ r.readAsDataURL(f);
+}
+function saveProduct(id){
+ var cat=$("f_c").value,emoji=$("f_e").value||"📦";
+ var data={n:$("f_n").value.trim(),c:cat,e:emoji,p:Number($("f_p").value)||0,
+   cost:Number($("f_cost").value)||0,stock:Number($("f_stock").value)||0,u:$("f_u").value.trim()||"u",img:pendingImg};
+ if(!data.n){alert("Ponle nombre al producto.");return}
+ if(id)Object.assign(prod(id),data);else{data.id=db.nextId++;db.products.push(data)}
+ save();closeModal();vInv();
+}
+function delProduct(id){if(!confirm("¿Borrar este producto del inventario?"))return;
+ db.products=db.products.filter(function(p){return p.id!=id});save();closeModal();vInv()}
+/* ---------- CAJA ---------- */
+function vCash(){
+ var d=today(),s=salesOn(d),t=sumSales(s),ex=expensesOn(d);
+ var exTotal=ex.reduce(function(a,x){return a+x.amount},0);
+ var byProd={};
+ s.forEach(function(x){x.lines.forEach(function(l){
+   if(!byProd[l.n])byProd[l.n]={q:0,amount:0,u:l.u};byProd[l.n].q+=l.q;byProd[l.n].amount+=l.p*l.q})});
+ var pending=unclosedDays();
+ $("app").innerHTML="<h2>💵 Caja del día</h2>"+
+ (db.day&&db.day.date==d
+  ?'<div class="card"><div class="row"><span>Efectivo inicial</span><b>'+money(db.day.opening)+"</b></div>"+
+   '<div class="row"><span>Ventas en efectivo</span><b>'+money(t.cash)+"</b></div>"+
+   '<div class="row"><span>Gastos / retiros</span><b>−'+money(exTotal)+"</b></div>"+
+   '<div class="row"><span><b>Efectivo que debe haber en caja</b></span><b>'+money(expectedCash())+"</b></div>"+
+   '<div class="row"><span>Transferencias de hoy (no van en caja)</span><b>'+money(t.transfer)+"</b></div>"+
+   '<div class="row"><span>Total vendido hoy</span><b>'+money(t.total)+" · "+t.n+" venta(s)</b></div></div>"
+  :'<div class="warn">La caja de hoy no está abierta.</div>'+
+   '<label>Efectivo inicial en caja</label><input id="opening" type="number" inputmode="decimal" placeholder="0">'+
+   '<button class="btn green block" onclick="openDay()">Abrir caja del día</button>')+
+ '<h2>🧾 Productos vendidos hoy</h2><div class="card">'+
+ (Object.keys(byProd).length?Object.keys(byProd).map(function(n){
+   return '<div class="row"><span>'+byProd[n].q+" "+esc(byProd[n].u)+" de "+esc(n)+"</span><b>"+money(byProd[n].amount)+"</b></div>"}).join("")
+  :'<p class="muted">Todavía no hay ventas hoy.</p>')+"</div>"+
+ '<h2>💸 Gastos y retiros</h2><div class="card">'+
+ (ex.length?ex.map(function(x){return '<div class="row"><span>'+esc(x.note)+'</span><b>−'+money(x.amount)+"</b></div>"}).join("")
+  :'<p class="muted">Sin gastos registrados hoy.</p>')+
+ '<button class="btn gray block" onclick="addExpense()">➕ Registrar gasto o retiro</button></div>'+
+ (role=="owner"?'<h2>🔒 Cerrar días</h2>'+
+   '<p class="muted">Puedes cerrar <b>varios días seguidos</b>: hoy y cualquier día anterior que haya quedado sin cerrar. Cierra uno, guarda su resumen y sigue con el siguiente, sin salir de esta pantalla.</p>'+
+   (pending.length?pending.map(function(day){
+     var tt=sumSales(salesOn(day)),ee=expensesOn(day).reduce(function(a,x){return a+x.amount},0);
+     var reclose=!!closeFor(day);
+     return '<div class="card" style="margin-bottom:12px"><b>'+(day==d?"Hoy · ":"")+fmtDay(day)+'</b>'+
+      (reclose?' <span class="tag red">hubo movimientos después del cierre</span>':"")+
+      '<div class="row"><span>Total vendido</span><b>'+money(tt.total)+" · "+tt.n+" venta(s)</b></div>"+
+      '<div class="row"><span>Ventas en efectivo</span><b>'+money(tt.cash)+"</b></div>"+
+      '<div class="row"><span>Transferencias</span><b>'+money(tt.transfer)+"</b></div>"+
+      '<div class="row"><span>Gastos / retiros</span><b>−'+money(ee)+"</b></div>"+
+      '<label>Efectivo inicial de ese día</label><input id="opening-'+day+'" type="number" inputmode="decimal" value="'+openingFor(day)+'" oninput="updateExpected(\''+day+'\')">'+
+      '<div class="row"><span><b>Efectivo que debe haber</b></span><b id="expected-'+day+'">'+money(expectedCashFor(day))+"</b></div>"+
+      '<label>Efectivo contado en caja</label><input id="counted-'+day+'" type="number" inputmode="decimal" placeholder="0">'+
+      '<button class="btn yellow block" onclick="closeDay(\''+day+'\')">🔒 Cerrar '+fmtDay(day)+'</button></div>'}).join("")
+    :'<div class="ok">✅ <b>Todos los días están cerrados.</b> Si vendes o registras un gasto nuevo, ese día vuelve a aparecer aquí para cerrarlo otra vez.</div>')+
+   '<div class="card"><b>📅 Cerrar otro día</b>'+
+   '<p class="muted">Para un día que no salga en la lista de arriba, elige la fecha y cuenta el efectivo.</p>'+
+   '<label>Fecha</label><input id="manualDay" type="date" max="'+d+'" value="'+d+'">'+
+   '<label>Efectivo contado en caja</label><input id="manualCounted" type="number" inputmode="decimal" placeholder="0">'+
+   '<button class="btn gray block" onclick="closeManualDay()">Cerrar ese día</button></div>'+
+   '<h2>🔎 Revisar días anteriores a fondo</h2>'+
+   '<div class="card"><p class="muted" style="margin-top:0">Solo para la dueña: abre cualquier día y revisa <b>todas sus ventas una por una</b>, productos vendidos, efectivo, transferencias, gastos, ganancia estimada y cómo quedó su cierre.</p>'+
+   '<label>Fecha a revisar</label><input id="reviewDate" type="date" max="'+d+'" value="'+d+'">'+
+   '<button class="btn block" onclick="openReview(document.getElementById(\'reviewDate\').value)">🔎 Revisar ese día</button>'+
+   reviewDaysListHtml(d)+'</div>'
+  :'')+
+ (db.closes.length?'<h2>📅 Cierres anteriores</h2><div class="card">'+
+   db.closes.slice().reverse().map(function(c){
+     return '<div class="row"><span>'+fmtDay(c.day)+" · vendido "+money(c.total)+"<br><span class='muted'>contado "+money(c.counted)+" · esperado "+money(c.expected)+"</span></span>"+
+      "<span><b>dif. "+money(c.counted-c.expected)+"</b>"+
+      (role=="owner"?' <button class="btn gray" style="padding:6px 9px" onclick="openReview(\''+c.day+'\')">🔎 Revisar</button>'+
+      ' <button class="btn gray" style="padding:6px 9px" onclick="reopenDay(\''+c.day+'\')">Reabrir</button>':"")+
+      "</span></div>"}).join("")+"</div>":"");
+}
+function openDay(){var o=Number($("opening").value)||0;db.day={date:today(),opening:o};if(!db.openings)db.openings={};db.openings[today()]=o;save();vCash()}
+function addExpense(){
+ var note=prompt("¿Qué gasto o retiro es?");if(!note)return;
+ var amount=Number(prompt("Cantidad en efectivo:","0"));if(!amount||amount<=0)return;
+ db.expenses.push({day:today(),note:note,amount:amount,t:Date.now()});save();vCash();
+}
+function updateExpected(day){
+ var o=$("opening-"+day),e=$("expected-"+day);
+ if(o&&e)e.textContent=money(expectedCashFor(day,Number(o.value)||0));
+}
+function closeDay(day,countedOverride){
+ day=day||today();
+ var openingEl=$("opening-"+day);
+ if(openingEl){if(!db.openings)db.openings={};db.openings[day]=Number(openingEl.value)||0;
+   if(db.day&&db.day.date==day)db.day.opening=db.openings[day];}
+ var countedEl=$("counted-"+day);
+ var counted=countedOverride!=null?Number(countedOverride)||0:(countedEl?Number(countedEl.value)||0:0);
+ var expected=expectedCashFor(day),t=sumSales(salesOn(day));
+ var diff=counted-expected,again=!!closeFor(day);
+ if(!confirm((again?"Volver a cerrar ":"Cerrar ")+fmtDay(day)+":\nTotal vendido: "+money(t.total)+
+   "\nEsperado en caja: "+money(expected)+"\nContado: "+money(counted)+
+   "\nDiferencia: "+money(diff)+"\n\n¿Guardar el cierre de este día?"))return false;
+ db.closes=db.closes.filter(function(c){return c.day!=day});
+ db.closes.push({day:day,t:Date.now(),total:t.total,cash:t.cash,transfer:t.transfer,
+   expected:expected,counted:counted,sales:t.n});
+ db.closes.sort(function(a,b){return a.day<b.day?-1:1});
+ save();
+ var left=unclosedDays().length;
+ var txt="Mercadito Gran Piedra — Cierre "+fmtDay(day)+"\nTotal vendido: "+money(t.total)+
+  "\nEfectivo: "+money(t.cash)+" · Transferencias: "+money(t.transfer)+
+  "\nEsperado en caja: "+money(expected)+"\nContado: "+money(counted)+"\nDiferencia: "+money(diff);
+ $("sheet").innerHTML="<h3>🔒 "+fmtDay(day)+" cerrado</h3><pre>"+esc(txt)+"</pre>"+
+  (left?'<div class="warn">Todavía quedan <b>'+left+" día(s) por cerrar</b>. Puedes seguir cerrándolos ahora mismo.</div>":"")+
+ '<a class="btn green block" style="display:block;text-align:center;text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar resumen por WhatsApp</a>'+
+ '<button class="btn block" onclick="closeModal();vCash()">'+(left?"Seguir cerrando días":"Aceptar")+"</button>";
+ $("modal").className="modal open";
+ return true;
+}
+function closeManualDay(){
+ var day=($("manualDay")||{}).value;
+ if(!day){alert("Elige la fecha del día que quieres cerrar.");return}
+ if(day>today()){alert("No se puede cerrar un día que todavía no ha llegado.");return}
+ var counted=Number(($("manualCounted")||{}).value)||0;
+ closeDay(day,counted);
+}
+function reopenDay(day){
+ if(!confirm("¿Reabrir "+fmtDay(day)+"?\nSe quita su cierre guardado y el día vuelve a la lista de días por cerrar. Las ventas no se borran."))return;
+ db.closes=db.closes.filter(function(c){return c.day!=day});
+ save();if(view=="review")vReview();else vCash();
+}
+/* ---------- REVISAR DÍAS ANTERIORES (solo dueña) ---------- */
+function reviewableDays(){
+ var seen={},out=[];
+ daysWithActivity().forEach(function(d){if(!seen[d]){seen[d]=1;out.push(d)}});
+ db.closes.forEach(function(c){if(c.day&&!seen[c.day]){seen[c.day]=1;out.push(c.day)}});
+ return out.sort();
+}
+function reviewDaysListHtml(todayStr){
+ var prev=reviewableDays().filter(function(d){return d<todayStr}).slice(-14).reverse();
+ if(!prev.length)return '<p class="muted">Todavía no hay días anteriores con movimientos guardados.</p>';
+ return '<h3 style="margin:16px 0 4px">Días anteriores con movimientos</h3>'+
+  prev.map(function(day){
+   var t=sumSales(salesOn(day)),c=closeFor(day);
+   var tag=c?(dayNeedsClose(day)?'<span class="tag red">movimientos tras el cierre</span>':'<span class="tag green">cerrado · dif. '+money(c.counted-c.expected)+"</span>")
+            :'<span class="tag red">sin cerrar</span>';
+   return '<div class="row"><span><b>'+fmtDay(day)+"</b><br><span class='muted'>vendido "+money(t.total)+" · "+t.n+" venta(s)</span><br>"+tag+"</span>"+
+    '<button class="btn gray" style="padding:8px 12px" onclick="openReview(\''+day+'\')">🔎 Revisar</button></div>'}).join("");
+}
+function openReview(day){
+ if(role!="owner"){alert("La revisión de días anteriores es solo para la dueña.");return}
+ if(!day){alert("Elige la fecha del día que quieres revisar.");return}
+ if(day>today()){alert("Ese día todavía no ha llegado.");return}
+ reviewDay=day;go("review");
+}
+function dayDetail(day){
+ var all=db.sales.filter(function(s){return s.day==day}).slice().sort(function(a,b){return a.t-b.t});
+ var ok=all.filter(function(s){return !s.cancelled});
+ var cancelled=all.filter(function(s){return s.cancelled});
+ var t=sumSales(ok),ex=expensesOn(day);
+ var exTotal=ex.reduce(function(a,x){return a+x.amount},0);
+ var opening=openingFor(day),expected=opening+t.cash-exTotal;
+ var byProd={};
+ ok.forEach(function(s){s.lines.forEach(function(l){
+   if(!byProd[l.n])byProd[l.n]={q:0,amount:0,profit:0,u:l.u,e:l.e};
+   byProd[l.n].q+=l.q;byProd[l.n].amount+=l.p*l.q;byProd[l.n].profit+=(l.p-(l.cost||0))*l.q})});
+ var prods=Object.keys(byProd).sort(function(a,b){return byProd[b].amount-byProd[a].amount});
+ return{all:all,ok:ok,cancelled:cancelled,t:t,ex:ex,exTotal:exTotal,opening:opening,
+        expected:expected,byProd:byProd,prods:prods,close:closeFor(day)};
+}
+function daySummaryText(day,d){
+ var txt="Mercadito Gran Piedra — Revisión "+fmtDay(day)+"\n"+
+  "Total vendido: "+money(d.t.total)+" · "+d.t.n+" venta(s)\n"+
+  "Efectivo: "+money(d.t.cash)+" · Transferencias: "+money(d.t.transfer)+"\n"+
+  "Ganancia estimada: "+money(d.t.profit)+"\n"+
+  "Caja: inicial "+money(d.opening)+" · gastos −"+money(d.exTotal)+" · esperado "+money(d.expected);
+ if(d.close)txt+="\nCierre guardado: contado "+money(d.close.counted)+" · diferencia "+money(d.close.counted-d.close.expected);
+ if(d.prods.length)txt+="\nProductos vendidos:\n"+d.prods.map(function(n){
+   return d.byProd[n].q+" "+d.byProd[n].u+" de "+n+" — "+money(d.byProd[n].amount)}).join("\n");
+ if(d.ex.length)txt+="\nGastos / retiros:\n"+d.ex.map(function(x){return x.note+" — −"+money(x.amount)}).join("\n");
+ if(d.cancelled.length)txt+="\nVentas canceladas: "+d.cancelled.length;
+ return txt;
+}
+function vReview(){
+ if(role!="owner"){alert("La revisión de días anteriores es solo para la dueña.");go("cash");return}
+ var day=reviewDay||today();reviewDay=day;
+ var d=dayDetail(day),t=d.t,c=d.close;
+ var days=reviewableDays();
+ var prev=days.filter(function(x){return x<day}).pop()||"";
+ var next=days.filter(function(x){return x>day})[0]||"";
+ var status=!c?'<span class="tag red">sin cerrar</span>'
+   :(dayNeedsClose(day)?'<span class="tag red">cerrado, pero hubo movimientos después del cierre</span>'
+                       :'<span class="tag green">cerrado</span>');
+ var txt=daySummaryText(day,d);
+ $("app").innerHTML=
+ '<button class="btn gray" onclick="go(\'cash\')">⬅ Volver a Caja</button>'+
+ '<h2>🔎 Revisar día a fondo</h2>'+
+ '<div class="flex"><button class="btn gray" '+(prev?"":'disabled')+' onclick="openReview(\''+prev+'\')">⬅ Día anterior</button>'+
+ '<button class="btn gray" '+(next?"":'disabled')+' onclick="openReview(\''+next+'\')">Día siguiente ➡</button></div>'+
+ '<label>Fecha</label><input id="reviewDate2" type="date" max="'+today()+'" value="'+day+'" onchange="openReview(this.value)">'+
+ '<div class="card" style="margin-top:12px"><b style="font-size:19px">'+(day==today()?"Hoy · ":"")+fmtDay(day)+'</b> '+status+
+ (c?'<div class="muted">Cierre guardado el '+fmtDate(c.t)+"</div>":"")+"</div>"+
+ '<div class="cards" style="margin-top:10px">'+
+ '<div class="card"><div class="t">Total vendido</div><div class="v">'+money(t.total)+'</div><div class="muted">'+t.n+" venta(s)"+(t.n?" · promedio "+money(t.total/t.n):"")+"</div></div>"+
+ '<div class="card"><div class="t">En efectivo</div><div class="v">'+money(t.cash)+"</div></div>"+
+ '<div class="card"><div class="t">Por transferencia</div><div class="v">'+money(t.transfer)+"</div></div>"+
+ '<div class="card"><div class="t">Ganancia estimada</div><div class="v">'+money(t.profit)+'</div><div class="muted">según el costo de cada producto</div></div>'+
+ "</div>"+
+ '<h2>💵 Caja de ese día</h2><div class="card">'+
+ '<div class="row"><span>Efectivo inicial</span><b>'+money(d.opening)+"</b></div>"+
+ '<div class="row"><span>Ventas en efectivo</span><b>'+money(t.cash)+"</b></div>"+
+ '<div class="row"><span>Gastos / retiros</span><b>−'+money(d.exTotal)+"</b></div>"+
+ '<div class="row"><span><b>Efectivo que debía haber en caja</b></span><b>'+money(d.expected)+"</b></div>"+
+ (c?'<div class="row"><span>Efectivo contado al cerrar</span><b>'+money(c.counted)+"</b></div>"+
+    '<div class="row"><span><b>Diferencia del cierre</b></span><b>'+money(c.counted-c.expected)+"</b></div>"+
+    (c.expected!=d.expected?'<div class="warn">⚠️ El cierre guardado esperaba '+money(c.expected)+' y con los movimientos actuales el esperado es '+money(d.expected)+'. Conviene reabrir y volver a cerrar este día.</div>':"")
+   :'<p class="muted">Este día todavía no tiene cierre guardado.</p>')+
+ "</div>"+
+ '<h2>🧾 Productos vendidos ese día</h2><div class="card">'+
+ (d.prods.length?d.prods.map(function(n){var p=d.byProd[n];
+   return '<div class="row"><span>'+p.e+" "+p.q+" "+esc(p.u)+" de "+esc(n)+"<br><span class='muted'>ganancia est. "+money(p.profit)+"</span></span><b>"+money(p.amount)+"</b></div>"}).join("")
+  :'<p class="muted">No hubo ventas ese día.</p>')+"</div>"+
+ '<h2>🧾 Ventas una por una ('+d.all.length+")</h2><div class='card'>"+
+ (d.all.length?d.all.map(function(s){
+   return '<div class="row"><span><b>#'+s.id+"</b> · "+new Date(s.t).toLocaleTimeString("es-CU",{hour:"2-digit",minute:"2-digit"})+
+    " · "+esc(s.method)+" · "+esc(s.by)+
+    (s.cancelled?' <span class="tag red">cancelada</span>':"")+
+    "<br><span class='muted'>"+s.lines.map(function(l){return l.q+"× "+esc(l.n)+" ("+money(l.p)+")"}).join(", ")+"</span>"+
+    (s.method!="transferencia"&&!s.cancelled?"<br><span class='muted'>recibido "+money(s.received)+" · cambio "+money(s.change)+"</span>":"")+
+    "</span><span><b>"+money(s.total)+"</b>"+
+    (s.cancelled?"":' <button class="btn gray" style="padding:6px 9px" onclick="cancelSale('+s.id+')">Cancelar</button>')+
+    "</span></div>"}).join("")
+  :'<p class="muted">Sin ventas registradas ese día.</p>')+
+ (d.cancelled.length?'<p class="muted">'+d.cancelled.length+" venta(s) cancelada(s) ese día: no cuentan en los totales y su stock volvió al inventario.</p>":"")+
+ "</div>"+
+ '<h2>💸 Gastos y retiros de ese día</h2><div class="card">'+
+ (d.ex.length?d.ex.map(function(x){
+   return '<div class="row"><span>'+esc(x.note)+(x.t?"<br><span class='muted'>"+new Date(x.t).toLocaleTimeString("es-CU",{hour:"2-digit",minute:"2-digit"})+"</span>":"")+'</span><b>−'+money(x.amount)+"</b></div>"}).join("")
+  :'<p class="muted">Sin gastos registrados ese día.</p>')+"</div>"+
+ '<a class="btn green block" style="display:block;text-align:center;text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar resumen de este día por WhatsApp</a>'+
+ (c?'<button class="btn gray block" onclick="reopenDay(\''+day+'\')">Reabrir este día para corregirlo</button>'
+   :'<button class="btn yellow block" onclick="go(\'cash\')">Ir a Caja a cerrar este día</button>')+
+ '<button class="btn gray block" onclick="go(\'cash\')">⬅ Volver a Caja</button>';
+}
+/* ---------- REPORTES ---------- */
+function periodSales(days){
+ var from=Date.now()-days*864e5;
+ return db.sales.filter(function(s){return !s.cancelled&&s.t>=from});
+}
+function vRep(){
+ var hoy=sumSales(salesOn(today())),sem=sumSales(periodSales(7)),mes=sumSales(periodSales(30));
+ var byProd={};
+ periodSales(30).forEach(function(s){s.lines.forEach(function(l){
+   if(!byProd[l.n])byProd[l.n]={q:0,amount:0};byProd[l.n].q+=l.q;byProd[l.n].amount+=l.p*l.q})});
+ var top=Object.keys(byProd).sort(function(a,b){return byProd[b].amount-byProd[a].amount}).slice(0,10);
+ $("app").innerHTML="<h2>📊 Reportes</h2><div class='cards'>"+
+ '<div class="card"><div class="t">Hoy</div><div class="v">'+money(hoy.total)+'</div><div class="muted">Ganancia est. '+money(hoy.profit)+"</div></div>"+
+ '<div class="card"><div class="t">Últimos 7 días</div><div class="v">'+money(sem.total)+'</div><div class="muted">'+sem.n+" ventas · ganancia est. "+money(sem.profit)+"</div></div>"+
+ '<div class="card"><div class="t">Últimos 30 días</div><div class="v">'+money(mes.total)+'</div><div class="muted">'+mes.n+" ventas · ganancia est. "+money(mes.profit)+"</div></div></div>"+
+ "<h2>🏆 Más vendidos (30 días)</h2><div class='card'>"+
+ (top.length?top.map(function(n){return '<div class="row"><span>'+esc(n)+" × "+byProd[n].q+"</span><b>"+money(byProd[n].amount)+"</b></div>"}).join("")
+  :'<p class="muted">Aún no hay ventas.</p>')+"</div>"+
+ "<h2>🧾 Historial de ventas</h2><div class='card'>"+
+ (db.sales.length?db.sales.slice().reverse().slice(0,30).map(function(s){
+   return '<div class="row"><span>#'+s.id+" · "+fmtDate(s.t)+"<br><span class='muted'>"+
+    s.lines.map(function(l){return l.q+"× "+esc(l.n)}).join(", ")+" · "+s.method+" · "+esc(s.by)+"</span></span>"+
+    "<span><b>"+money(s.total)+"</b>"+
+    (s.cancelled?' <span class="tag red">cancelada</span>':
+     ' <button class="btn gray" style="padding:6px 9px" onclick="cancelSale('+s.id+')">Cancelar</button>')+
+    "</span></div>"}).join("")
+  :'<p class="muted">Sin ventas registradas.</p>')+"</div>";
+}
+function cancelSale(id){
+ var s=db.sales.filter(function(x){return x.id==id})[0];if(!s||s.cancelled)return;
+ if(!confirm("Cancelar la venta #"+id+" de "+money(s.total)+"?\nEl stock vuelve al inventario y queda registrada como cancelada."))return;
+ s.lines.forEach(function(l){var p=prod(l.id);if(p)p.stock+=l.q});
+ s.cancelled=true;save();if(view=="review")vReview();else vRep();
+}
+/* ---------- AJUSTES ---------- */
+function vCfg(){
+ $("app").innerHTML="<h2>⚙️ Ajustes</h2>"+
+ '<div class="card"><h3 style="margin-top:0">🔐 PIN</h3>'+
+ '<label>PIN de la dueña</label><input id="pinOwner" type="password" inputmode="numeric" value="'+esc(db.pinOwner)+'">'+
+ '<label>PIN del dependiente</label><input id="pinSeller" type="password" inputmode="numeric" value="'+esc(db.pinSeller)+'">'+
+ '<button class="btn block" onclick="savePins()">Guardar PIN</button></div>'+
+ '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">💾 Copia de seguridad</h3>'+
+ '<button class="btn gray block" onclick="exportData()">📤 Copiar datos (respaldo)</button>'+
+ '<label>Restaurar: pega aquí el respaldo</label><textarea id="restoreBox" rows="4"></textarea>'+
+ '<button class="btn gray block" onclick="restoreData()">📥 Restaurar respaldo</button>'+
+ '<button class="btn red block" onclick="resetDemo()">Reiniciar con datos de ejemplo</button></div>'+
+ '<p class="muted">Gran Piedra Gestión v1.1 · datos guardados solo en este teléfono · funciona sin internet.</p>';
+}
+function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
+function exportData(){
+ var txt=JSON.stringify(db);
+ if(navigator.clipboard)navigator.clipboard.writeText(txt);
+ prompt("Copia este respaldo y guárdalo (WhatsApp, notas…):",txt);
+}
+function restoreData(){
+ try{var d=JSON.parse($("restoreBox").value);if(!d.products)throw 0;delete d.trialEnds;delete d.subEnds;db=d;save();alert("Respaldo restaurado.");go("home")}
+ catch(e){alert("Ese texto no es un respaldo válido.")}
+}
+function resetDemo(){if(!confirm("¿Reiniciar con los productos de ejemplo? Se borran ventas y cierres de la demo."))return;
+ db=seed();cart={};save();go("home")}
+setRole("owner");
+</script><script>
+// Aviso solo en iPhone/iPad con Safari y aun sin instalar
+(function(){var ua=navigator.userAgent||'';
+ var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var instalada=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ if(ios&&!instalada)document.getElementById('iosInstall').style.display='block';
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){
+  navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script></body></html>
