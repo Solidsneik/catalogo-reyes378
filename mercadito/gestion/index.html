@@ -23,8 +23,8 @@ header .sub{font-size:13px;opacity:.92;margin-top:2px}
 @keyframes bannerPan{from{transform:scale(1.03) translateX(-1.2%)}to{transform:scale(1.1) translateX(1.2%)}}
 @keyframes bannerShine{0%{left:-50%}55%,100%{left:115%}}
 .entrada{margin:0 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#fff}
-.entrada img{width:100%;height:190px;object-fit:cover;display:block}
-.entrada figcaption{padding:9px 12px;font-weight:800;color:#0047ab}
+.entrada img{width:100%;height:auto;max-height:230px;object-fit:contain;background:#fff;display:block;padding:10px}
+.entrada figcaption{padding:9px 12px;font-weight:800;color:#0047ab;text-align:center}
 .wrap{max-width:1100px;margin:0 auto;padding:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -44,10 +44,18 @@ label{font-size:13px;color:#41526b;display:block;margin:10px 0 4px}
 .chip{flex:0 0 auto;border:2px solid #0047ab;color:#0047ab;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 .chip.on{background:#0047ab;color:#fff}
 .pos{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:820px){.pos{grid-template-columns:1.6fr 1fr}.cartbox{position:sticky;top:86px}}
+@media(min-width:820px){.pos{grid-template-columns:1fr 1.6fr}.cartbox{position:sticky;top:86px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
-.prod{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;border:2px solid transparent}
-.prod:active{border-color:#ffc220}
+.prod{position:relative;background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;border:3px solid transparent;transition:background .15s,border-color .15s,transform .1s}
+.prod:active{border-color:#ffc220;background:#fff3cd;transform:scale(.97)}
+.prod.incart{border-color:#12805c;background:#e2f4ec;box-shadow:0 2px 10px rgba(18,128,92,.35)}
+.prod .qbadge{position:absolute;top:8px;right:8px;background:#12805c;color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:4px 11px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+@keyframes prodFlash{0%{background:#ffc220;border-color:#ff8f00;transform:scale(.95)}100%{transform:scale(1)}}
+.prod.flash{animation:prodFlash .55s ease-out}
+body.t-oscuro .prod.incart{background:#123528;border-color:#2ecc71}
+.cartbar{position:fixed;left:10px;right:10px;bottom:84px;z-index:25;background:#12805c;color:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.cartbar .ct{flex:1;font-size:15px}.cartbar .ct b{display:block;font-size:21px}
+.cartbar button{border:0;border-radius:12px;padding:13px 20px;background:#ffc220;color:#14213d;font-size:17px;font-weight:900;cursor:pointer}
 .prod .e{font-size:30px}
 .prod img.pimg{width:100%;height:92px;object-fit:cover;border-radius:10px;display:block}
 .thumb{width:52px;height:52px;object-fit:cover;border-radius:10px;display:block}
@@ -58,7 +66,7 @@ label{font-size:13px;color:#41526b;display:block;margin:10px 0 4px}
 #photoPreview img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block;margin-top:6px}.prod .n{font-weight:700;margin:4px 0}.prod .p{color:#0047ab;font-weight:800}
 .prod .s{font-size:12px;color:#5b6b82}.prod .s.low{color:#c62828;font-weight:700}
 .prod.out{opacity:.45}
-.cartbox{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.1);height:fit-content}
+.cartbox{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.1);height:fit-content;border:3px solid #12805c}
 .line{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e6edf5}
 .line .nm{flex:1}.line .nm small{display:block;color:#5b6b82}
 .qty{display:flex;align-items:center;gap:6px}
@@ -132,6 +140,7 @@ pre{white-space:pre-wrap;background:#f4f7fb;border-radius:12px;padding:12px;font
 header{padding-top:calc(14px + env(safe-area-inset-top))}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 nav{padding-bottom:env(safe-area-inset-bottom)}
+.cartbar{bottom:calc(84px + env(safe-area-inset-bottom))}
 .iosinstall{margin:0 0 14px;padding:13px;border-radius:14px;background:#fff8e1;border:2px solid #ffc220;color:#14213d;font-size:14px;line-height:1.45;text-align:left}
 .iosinstall b{color:#0047ab}
 </style></head><body>
@@ -205,7 +214,7 @@ delete db.invVersion;delete db.invUpdatedAt;delete db.invBase;delete db.invUrl;
 if("trialEnds" in db||"subEnds" in db){delete db.trialEnds;delete db.subEnds;save()}
 if(db.day&&db.day.date&&db.openings[db.day.date]==null)db.openings[db.day.date]=db.day.opening||0;
 function save(){try{localStorage.setItem("granPiedraGestion",JSON.stringify(db));return true}catch(e){alert("No se pudo guardar: el teléfono se quedó sin espacio para la app. Borra alguna foto de producto o haz una copia de seguridad.");return false}}
-var role="owner",activeRole="",switchingRole=false,view="home",cart={},catFilter="Todos",search="",payMethod="efectivo",pendingImg="",photoTargetId=0,reviewDay="";
+var role="owner",activeRole="",switchingRole=false,view="home",cart={},catFilter="Todos",search="",payMethod="efectivo",pendingImg="",photoTargetId=0,reviewDay="",lastAdded=0;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return "$"+Number(n||0).toLocaleString("es-CU",{maximumFractionDigits:2})}
@@ -235,7 +244,7 @@ function updateNav(){
 function roleName(r){return r=="owner"?"Dueña":"Dependiente"}
 function updateRoleUI(){
  updateNav();
- $("headSub").textContent=roleName(role)+" · "+new Date().toLocaleDateString("es-CU")+" · funciona sin internet";
+ $("headSub").textContent=roleName(activeRole||role)+" · "+new Date().toLocaleDateString("es-CU")+" · funciona sin internet";
  var b=$("switchRoleBtn");
  b.style.display=activeRole?"":"none";
  b.textContent=role=="owner"?"🧑 Dependiente":"👩‍💼 Dueña";
@@ -301,6 +310,14 @@ function expectedCashFor(day,opening){
 }
 function expectedCash(){return expectedCashFor(today())}
 function closeFor(day){return db.closes.filter(function(c){return c.day==day})[0]}
+function periodStats(day){
+ var c=closeFor(day),sales=salesOn(day),ex=expensesOn(day);
+ if(!c)return{t:sumSales(sales),expected:expectedCashFor(day),closed:false};
+ sales=sales.filter(function(x){return x.t>c.t});
+ ex=ex.filter(function(x){return (x.t||0)>c.t});
+ var t=sumSales(sales),exT=ex.reduce(function(a,x){return a+x.amount},0);
+ return{t:t,expected:t.cash-exT,closed:true};
+}
 function dayNeedsClose(day){
  var c=closeFor(day);if(!c)return true;
  return db.sales.some(function(s){return s.day==day&&!s.cancelled&&s.t>c.t})||
@@ -325,12 +342,13 @@ function fmtDay(day){
 }
 function lowStock(){return db.products.filter(function(p){return p.stock<=5})}
 function vHome(){
- var s=sumSales(salesOn(today())),low=lowStock();
+ var ps=periodStats(today()),s=ps.t,low=lowStock();
  $("app").innerHTML=
- '<figure class="entrada"><img src="entrada.jpg" alt="Entrada del Mercadito Gran Piedra"><figcaption>📍 Nuestra entrada · Mercadito Gran Piedra</figcaption></figure>'+
+ '<figure class="entrada"><img src="logo-gran-piedra.jpg" alt="Logo Mercadito Gran Piedra"><figcaption>Mercadito Gran Piedra</figcaption></figure>'+
+ (ps.closed&&!s.n?'<div class="ok">🔒 <b>Día cerrado.</b> Los contadores están en cero para comenzar el otro día.</div>':"")+
  '<div class="cards">'+
  '<div class="card"><div class="t">Ventas de hoy</div><div class="v">'+money(s.total)+'</div><div class="muted">'+s.n+' venta(s)</div></div>'+
- '<div class="card"><div class="t">Efectivo en caja (esperado)</div><div class="v">'+money(expectedCash())+'</div></div>'+
+ '<div class="card"><div class="t">Efectivo en caja (esperado)</div><div class="v">'+money(ps.expected)+'</div></div>'+
  '<div class="card"><div class="t">Transferencias hoy</div><div class="v">'+money(s.transfer)+'</div></div>'+
  '<div class="card"><div class="t">Poco stock</div><div class="v">'+low.length+' <small>producto(s)</small></div></div>'+
  '</div>'+
@@ -349,26 +367,30 @@ function vSell(){
    return (catFilter=="Todos"||p.c==catFilter)&&p.n.toLowerCase().indexOf(search.toLowerCase())>=0});
  var lines=cartLines();
  $("app").innerHTML='<h2>🛒 Vender</h2>'+
- '<input placeholder="🔎 Buscar producto…" value="'+esc(search)+'" oninput="search=this.value;vSellKeep()">'+
- '<div class="chips">'+chips.map(function(c){return '<button class="chip '+(catFilter==c?"on":"")+'" onclick="catFilter=\''+c.replace(/'/g,"\\'")+'\';vSell()">'+esc(c)+"</button>"}).join("")+"</div>"+
- '<div class="pos"><div class="grid">'+
- list.map(function(p){
-   return '<div class="prod '+(p.stock<=0?"out":"")+'" onclick="addCart('+p.id+')">'+(p.img?'<img class="pimg" src="'+p.img+'" alt="">':'<div class="e">'+p.e+'</div>')+'<div class="n">'+esc(p.n)+'</div><div class="p">'+money(p.p)+'</div><div class="s '+(p.stock<=5?"low":"")+'">'+(p.stock<=0?"Agotado":"Quedan "+p.stock+" "+esc(p.u))+"</div></div>"}).join("")+
- '</div><div class="cartbox"><h3 style="margin-top:0">🧾 Compra actual</h3>'+
+ '<div class="pos"><div class="cartbox"><h3 style="margin-top:0">🧾 Compra actual</h3>'+
  (lines.length?lines.map(function(l){
    return '<div class="line"><div class="nm">'+l.e+" "+esc(l.n)+"<small>"+money(l.p)+" × "+l.q+"</small></div>"+
    '<div class="qty"><button onclick="chgQty('+l.id+',-1)">−</button><b>'+l.q+'</b><button onclick="chgQty('+l.id+',1)">+</button></div>'+
    "<b>"+money(l.p*l.q)+"</b></div>"}).join("")
-  :'<p class="muted">Toca un producto para sumarlo a la compra.</p>')+
+  :'<p class="muted">Toca un producto de abajo para sumarlo a la compra. Quedará marcado en verde con su cantidad.</p>')+
  '<div class="tot"><span>Total</span><span>'+money(cartTotal())+"</span></div>"+
  '<button class="btn green block" '+(lines.length?"":"disabled")+' onclick="openPay()">💰 Cobrar</button>'+
- (lines.length?'<button class="btn gray block" onclick="cart={};vSell()">Vaciar</button>':"")+
- "</div></div>";
+ (lines.length?'<button class="btn gray block" onclick="cart={};lastAdded=0;vSell()">Vaciar</button>':"")+
+ '</div><div>'+
+ '<input placeholder="🔎 Buscar producto…" value="'+esc(search)+'" oninput="search=this.value;vSellKeep()">'+
+ '<div class="chips">'+chips.map(function(c){return '<button class="chip '+(catFilter==c?"on":"")+'" onclick="catFilter=\''+c.replace(/'/g,"\\'")+'\';vSell()">'+esc(c)+"</button>"}).join("")+"</div>"+
+ '<div class="grid">'+
+ list.map(function(p){
+   var q=cart[p.id]||0;
+   return '<div class="prod '+(p.stock<=0?"out":"")+(q?" incart":"")+(lastAdded==p.id?" flash":"")+'" onclick="addCart('+p.id+')">'+(q?'<span class="qbadge">×'+q+'</span>':"")+(p.img?'<img class="pimg" src="'+p.img+'" alt="">':'<div class="e">'+p.e+'</div>')+'<div class="n">'+esc(p.n)+'</div><div class="p">'+money(p.p)+'</div><div class="s '+(p.stock<=5?"low":"")+'">'+(p.stock<=0?"Agotado":"Quedan "+p.stock+" "+esc(p.u))+"</div></div>"}).join("")+
+ '</div></div></div>'+
+ (lines.length?'<div class="cartbar"><div class="ct">🧾 Compra actual<b>'+money(cartTotal())+'</b></div><button onclick="openPay()">💰 Cobrar</button></div><div style="height:76px"></div>':"");
+ lastAdded=0;
 }
 function vSellKeep(){var v=search;vSell();var i=document.querySelector("#app input");i.focus();i.setSelectionRange(v.length,v.length)}
 function addCart(id){var p=prod(id);if(p.stock<=0){alert("Producto agotado.");return}
  if((cart[id]||0)+1>p.stock){alert("Solo quedan "+p.stock+" "+p.u+" en stock.");return}
- cart[id]=(cart[id]||0)+1;vSell()}
+ cart[id]=(cart[id]||0)+1;lastAdded=id;vSell()}
 function chgQty(id,d){var p=prod(id);cart[id]=(cart[id]||0)+d;
  if(cart[id]>p.stock){cart[id]=p.stock;alert("Solo quedan "+p.stock+" en stock.")}
  if(cart[id]<=0)delete cart[id];vSell()}
@@ -523,7 +545,7 @@ function vCash(){
  (ex.length?ex.map(function(x){return '<div class="row"><span>'+esc(x.note)+'</span><b>−'+money(x.amount)+"</b></div>"}).join("")
   :'<p class="muted">Sin gastos registrados hoy.</p>')+
  '<button class="btn gray block" onclick="addExpense()">➕ Registrar gasto o retiro</button></div>'+
- (role=="owner"?'<h2>🔒 Cerrar días</h2>'+
+ '<h2>🔒 Cerrar el día</h2>'+
    '<p class="muted">Puedes cerrar <b>varios días seguidos</b>: hoy y cualquier día anterior que haya quedado sin cerrar. Cierra uno, guarda su resumen y sigue con el siguiente, sin salir de esta pantalla.</p>'+
    (pending.length?pending.map(function(day){
      var tt=sumSales(salesOn(day)),ee=expensesOn(day).reduce(function(a,x){return a+x.amount},0);
@@ -544,12 +566,12 @@ function vCash(){
    '<label>Fecha</label><input id="manualDay" type="date" max="'+d+'" value="'+d+'">'+
    '<label>Efectivo contado en caja</label><input id="manualCounted" type="number" inputmode="decimal" placeholder="0">'+
    '<button class="btn gray block" onclick="closeManualDay()">Cerrar ese día</button></div>'+
-   '<h2>🔎 Revisar días anteriores a fondo</h2>'+
+   (role=="owner"?'<h2>🔎 Revisar días anteriores a fondo</h2>'+
    '<div class="card"><p class="muted" style="margin-top:0">Solo para la dueña: abre cualquier día y revisa <b>todas sus ventas una por una</b>, productos vendidos, efectivo, transferencias, gastos, ganancia estimada y cómo quedó su cierre.</p>'+
    '<label>Fecha a revisar</label><input id="reviewDate" type="date" max="'+d+'" value="'+d+'">'+
    '<button class="btn block" onclick="openReview(document.getElementById(\'reviewDate\').value)">🔎 Revisar ese día</button>'+
    reviewDaysListHtml(d)+'</div>'
-  :'')+
+  :"")+
  (db.closes.length?'<h2>📅 Cierres anteriores</h2><div class="card">'+
    db.closes.slice().reverse().map(function(c){
      return '<div class="row"><span>'+fmtDay(c.day)+" · vendido "+money(c.total)+"<br><span class='muted'>contado "+money(c.counted)+" · esperado "+money(c.expected)+"</span></span>"+
@@ -767,7 +789,7 @@ function vCfg(){
  '<label>Restaurar: pega aquí el respaldo</label><textarea id="restoreBox" rows="4"></textarea>'+
  '<button class="btn gray block" onclick="restoreData()">📥 Restaurar respaldo</button>'+
  '<button class="btn red block" onclick="resetDemo()">Reiniciar con datos de ejemplo</button></div>'+
- '<p class="muted">Gran Piedra Gestión v1.1 · datos guardados solo en este teléfono · funciona sin internet.</p>';
+ '<p class="muted">Gran Piedra Gestión v1.2 · datos guardados solo en este teléfono · funciona sin internet.</p>';
 }
 function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
 function exportData(){
