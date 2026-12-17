@@ -137,6 +137,68 @@ body.t-oscuro .line,body.t-oscuro .row,body.t-oscuro td,body.t-oscuro th{border-
 body.t-oscuro pre{background:#121722;color:#f1f3f6}
 pre{white-space:pre-wrap;background:#f4f7fb;border-radius:12px;padding:12px;font-size:14px}
 
+/* v1.3: todo cabe en pantalla, sin desbordamiento horizontal */
+html,body{max-width:100%;overflow-x:hidden}
+body{width:100%}
+header,.unitbanner,.wrap,nav{max-width:100%}
+.wrap{width:100%;min-width:0}
+.wrap>*{min-width:0;max-width:100%}
+img{max-width:100%}
+.headrow{min-width:0}.headrow .titles{min-width:0;overflow-wrap:break-word}
+header h1{overflow-wrap:break-word}
+.cards,.bigbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.bigbtn{min-width:0;overflow-wrap:break-word}
+.card .v{overflow-wrap:anywhere}
+.pos{grid-template-columns:minmax(0,1fr)}
+.pos>*{min-width:0;max-width:100%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cards{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media(min-width:820px){.pos{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+.prod{min-width:0;overflow:hidden;padding:11px}
+.prod .n,.prod .p,.prod .s{overflow-wrap:anywhere}
+.prod .qbadge{top:7px;right:7px;max-width:calc(100% - 14px)}
+.cartbox{min-width:0;max-width:100%}
+.line{min-width:0;gap:6px}
+.line .nm{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.line>b{flex:0 0 auto}
+.qty{flex:0 0 auto;gap:4px}
+.qty button{width:31px;height:34px;padding:0}
+.tot{gap:10px}.tot span:last-child{text-align:right;overflow-wrap:anywhere}
+.chips{max-width:100%;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.cartbar{max-width:calc(100% - 20px);min-width:0}
+.cartbar .ct{min-width:0;overflow-wrap:anywhere}
+.cartbar button{flex:0 0 auto;padding:13px 16px}
+.row{gap:10px;min-width:0}
+.row>span{min-width:0;overflow-wrap:anywhere}
+.row>b,.row>span:last-child{flex:0 1 auto}
+table{table-layout:fixed}
+td,th{min-width:0;overflow-wrap:anywhere;padding:9px 7px}
+.invprod{min-width:0;gap:7px}
+.invprod>div{min-width:0;overflow-wrap:anywhere}
+.invprod .e{width:34px;font-size:24px}
+.thumb{width:40px;height:40px;flex:0 0 auto}
+td .btn{padding:8px 7px!important;font-size:14px;max-width:100%}
+.flex{min-width:0}.flex>*{min-width:0}
+.btn{max-width:100%;overflow-wrap:anywhere}
+.sheet{max-width:min(560px,100%)}
+.paymethods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.paymethods button{min-width:0;overflow-wrap:anywhere}
+nav button{min-width:0;overflow-wrap:anywhere}
+#themeMenu{max-width:calc(100% - 24px)}
+pre{overflow-wrap:anywhere}
+@media(max-width:430px){
+ .wrap{padding:12px 10px}header{padding-left:12px;padding-right:12px}
+ .grid{gap:8px}.cards,.bigbtns{gap:8px}
+ .card{padding:12px}.card .v{font-size:21px}
+ .bigbtn{font-size:16px;padding:17px 6px}
+ .prod{padding:10px}.prod .e{font-size:27px}
+ .cartbox{padding:12px}
+ .rolebtn{padding:9px 8px;font-size:12px}
+ .themebtn{width:42px;height:42px}
+ header h1{font-size:18px}
+}
+
 header{padding-top:calc(14px + env(safe-area-inset-top))}
 body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 nav{padding-bottom:env(safe-area-inset-bottom)}
@@ -789,7 +851,7 @@ function vCfg(){
  '<label>Restaurar: pega aquí el respaldo</label><textarea id="restoreBox" rows="4"></textarea>'+
  '<button class="btn gray block" onclick="restoreData()">📥 Restaurar respaldo</button>'+
  '<button class="btn red block" onclick="resetDemo()">Reiniciar con datos de ejemplo</button></div>'+
- '<p class="muted">Gran Piedra Gestión v1.2 · datos guardados solo en este teléfono · funciona sin internet.</p>';
+ '<p class="muted">Gran Piedra Gestión v1.3 · datos guardados solo en este teléfono · funciona sin internet.</p>';
 }
 function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
 function exportData(){
