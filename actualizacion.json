@@ -1,5 +1,5 @@
 {
- "version": "2026-12-16-elimina-dos-mas-dos",
+ "version": "2026-12-16-elimina-dos-mas-dos-en-nombre-de-otro",
  "adiciones": [
   [
    "Series",
@@ -177,6 +177,31 @@
     "Simu Liu"
    ],
    "2026-12-16"
+  ],
+  [
+   "Películas",
+   "En Nombre De Otro",
+   2026,
+   0,
+   "Misterio, Suspenso",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/en-nombre-de-otro-poster.jpg",
+   "Barcelona, mañana de Nochebuena. Ezequiel Luján entra en una comisaría y confiesa haber matado a dos personas, o quizá tres, ante los inspectores Víctor Varela y Paula Griñán, responsables de un homicidio que parecía resuelto. Su relato reabre el caso y pone en duda todo lo que la policía creía saber. Thriller español de Oriol Paulo para Netflix.",
+   "1920x1080 FHD",
+   "Dual Audio",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/en-nombre-de-otro-banner.jpg",
+   "Proxies",
+   [
+    "Eduard Fernández",
+    "Mario Casas",
+    "Blanca Suárez",
+    "Nicolás Francella",
+    "Alexandra Jiménez",
+    "Ana Wagener",
+    "Blanca Parés"
+   ],
+   "2026-12-16",
+   null,
+   1
   ]
  ],
  "eliminados": [
