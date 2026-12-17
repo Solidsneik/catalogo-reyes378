@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="Mercadito Gran Piedra: todo lo que necesitas, cerca de ti. Productos, precios, disponibilidad y pedido por WhatsApp.">
+<meta name="theme-color" content="#0047ab">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gran Piedra">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mercadito Gran Piedra</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:system-ui,Roboto,Arial,sans-serif}
+body{background:#f2f4f7;color:#14213d;padding-bottom:74px}
+header{background:#0047ab;color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0003}
+.logo{font-size:23px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}.logo span{color:#ffc220}
+.slogan{font-size:12px;opacity:.9;margin:2px 0 10px}
+.search{display:flex;background:#fff;border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;padding:12px 16px;font-size:16px;outline:0;margin:0}
+.search button{border:0;background:#ffc220;padding:0 18px;font-size:18px}
+.updatebtn{width:100%;margin-top:10px;border:0;border-radius:999px;background:#ffc220;color:#14213d;padding:12px;font-size:15px;font-weight:900}
+.updatebtn:disabled{opacity:.6}
+.banner{width:100%;display:block}
+.entrada{margin:12px 12px 2px;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0002;background:#fff}
+.entrada img{width:100%;display:block;max-height:300px;object-fit:cover}
+.entrada figcaption{padding:9px 12px;font-weight:800;color:#0047ab}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.chip{border:1px solid #cfd8e3;background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;font-weight:700}
+.chip.on{background:#0047ab;color:#fff;border-color:#0047ab}
+h2{padding:4px 14px 10px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 4px #0001;display:flex;flex-direction:column;gap:6px}
+.ph{height:110px;border-radius:10px;background:linear-gradient(135deg,#e8f0fe,#fff3cd);display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cat{font-size:11px;color:#667;font-weight:700;text-transform:uppercase}
+.name{font-weight:800;line-height:1.2}
+.price{font-size:19px;font-weight:900;color:#0071dc}
+.stock{font-size:12px;color:#2e7d32;font-weight:700}.stock.no{color:#c62828}.stock.low{color:#e65100}
+.add{margin-top:auto;border:0;border-radius:999px;background:#ffc220;font-weight:900;padding:11px;font-size:15px}
+.add:disabled{opacity:.45}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:6}
+nav button{flex:1;border:0;background:#fff;padding:10px 0 12px;font-size:13px;font-weight:800;color:#445}
+nav button.on{color:#0047ab}
+.badge{background:#e31837;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
+.panel{padding:14px}.row{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:18px;font-weight:900}
+.big{width:100%;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:900;background:#25d366;color:#fff;margin-top:8px}
+.blue{background:#0047ab}.gray{background:#e8edf3;color:#14213d}.yellow{background:#ffc220;color:#14213d}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd;border-radius:10px;margin:5px 0 10px;font-size:16px;background:#fff}
+label{font-weight:800;font-size:13px}
+.empty{text-align:center;color:#778;padding:40px 20px}
+.total{font-size:20px;font-weight:900;text-align:right;padding:8px 2px}
+.note{font-size:13px;color:#667;padding:0 14px 10px}
+.paybox{background:#fff;border:2px solid #ffc220;border-radius:14px;padding:14px;margin:12px 0}
+.paybox label{font-size:16px;display:flex;gap:10px;align-items:center}
+.paybox input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:#0047ab}
+.transferinfo{background:#e8f0fe;border-radius:10px;padding:10px;margin-top:10px;font-size:14px;white-space:pre-wrap}
+.fab{position:fixed;right:14px;bottom:86px;width:58px;height:58px;border-radius:50%;border:0;background:#25d366;color:#fff;font-size:28px;box-shadow:0 4px 14px #0004;z-index:6}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modalbox{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:360px;text-align:center}
+.modalbox h3{margin-bottom:6px}.modalbox p{color:#667;font-size:13px;margin-bottom:12px}
+.catrow{background:#fff;border-radius:12px;padding:10px;margin-bottom:10px}
+.catrow .line{display:flex;gap:6px;align-items:center}
+.catrow input{margin:0;padding:10px}
+.catrow .emoji{width:58px;text-align:center;font-size:20px}
+.catrow .cname{flex:1;font-weight:800}
+.mini{border:1px solid #cfd8e3;background:#fff;border-radius:10px;padding:9px 11px;font-weight:900}
+.quick{display:flex;gap:8px;width:100%}
+.quick label{flex:1}.quick input{margin:3px 0 0;padding:9px}
+.photobtns{display:flex;gap:8px;margin:5px 0 10px}
+.photobtns button{flex:1;border:0;border-radius:12px;padding:14px 8px;font-size:15px;font-weight:900}
+.cambtn{background:#0047ab;color:#fff}.galbtn{background:#ffc220;color:#14213d}
+#photoPreview{margin:0 0 10px}
+#photoPreview img{width:100%;max-height:240px;object-fit:cover;border-radius:14px;display:block}
+#photoPreview p{font-size:13px;color:#2e7d32;font-weight:800;margin-top:6px}
+.savedphotos{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.savedphoto{position:relative;flex:0 0 auto}
+.savedphoto img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block;border:2px solid #cfd8e3}
+.savedphoto button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#e31837;color:#fff;font-weight:900}
+.themebtn{float:right;border:0;border-radius:50%;width:44px;height:44px;background:#ffffff2b;font-size:22px}
+body.t-verde header,body.t-verde .chip.on,body.t-verde .blue{background:#0b6e2f}
+body.t-verde .price,body.t-verde nav button.on,body.t-verde .entrada figcaption{color:#0b6e2f}
+body.t-rojo header,body.t-rojo .chip.on,body.t-rojo .blue{background:#b71c1c}
+body.t-rojo .price,body.t-rojo nav button.on,body.t-rojo .entrada figcaption{color:#b71c1c}
+body.t-morado header,body.t-morado .chip.on,body.t-morado .blue{background:#5e35b1}
+body.t-morado .price,body.t-morado nav button.on,body.t-morado .entrada figcaption{color:#5e35b1}
+body.t-dorado header,body.t-dorado .chip.on,body.t-dorado .blue{background:#6d4c00}
+body.t-dorado .logo span{color:#ffd54f}
+body.t-dorado .price,body.t-dorado nav button.on,body.t-dorado .entrada figcaption{color:#8d6e00}
+body.t-oscuro{background:#10131a;color:#f1f3f6}
+body.t-oscuro header{background:#05070c}
+body.t-oscuro .card,body.t-oscuro .row,body.t-oscuro .catrow,body.t-oscuro .paybox,body.t-oscuro .entrada,body.t-oscuro .modalbox{background:#1d2330;color:#f1f3f6}
+body.t-oscuro .chip,body.t-oscuro .mini{background:#1d2330;color:#f1f3f6;border-color:#39435a}
+body.t-oscuro .chip.on{background:#ffc220;color:#14213d;border-color:#ffc220}
+body.t-oscuro nav{background:#05070c;border-top-color:#39435a}
+body.t-oscuro nav button{background:#05070c;color:#aeb8c8}
+body.t-oscuro nav button.on{color:#ffc220}
+body.t-oscuro input,body.t-oscuro select,body.t-oscuro textarea{background:#121722;color:#f1f3f6;border-color:#39435a}
+body.t-oscuro .note,body.t-oscuro .empty,body.t-oscuro .cat{color:#aeb8c8}
+body.t-oscuro .gray{background:#39435a;color:#fff}
+
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+nav{padding-bottom:env(safe-area-inset-bottom)}
+.fab{bottom:calc(86px + env(safe-area-inset-bottom))}
+.iosinstall{margin:12px;padding:14px;border-radius:16px;background:#fff8e1;border:2px solid #ffc220;color:#14213d;font-size:15px;line-height:1.45}
+.iosinstall b{color:#0047ab}
+</style></head><body>
+<header><button class="themebtn" onclick="cycleTheme()" title="Cambiar tema" aria-label="Cambiar tema">🎨</button><div class="logo" id="logo" onclick="tapLogo()">Mercadito <span>GRAN PIEDRA</span></div>
+<div class="slogan">Todo lo que necesitas, cerca de ti</div>
+<div class="search"><input id="q" placeholder="Buscar producto..." oninput="render()"><button>🔍</button></div>
+<button class="updatebtn" id="updateBtn" onclick="updateFromInternet()">🔄 Actualizar precios y disponibilidad</button></header>
+<img class="banner" src="banner-nombre.jpg" alt="Mercadito Gran Piedra">
+<div class="iosinstall" id="iosInstall" style="display:none">📱 <b>Instálala en tu iPhone:</b> toca <b>Compartir</b> ⬆️ abajo en Safari y elige <b>«Añadir a pantalla de inicio»</b>. Queda con su icono, como una aplicación.</div>
+<div id="view"></div>
+<button class="fab" onclick="waDirect()" aria-label="WhatsApp directo">💬</button>
+<nav>
+<button id="n-home" class="on" onclick="go('home')">🏠<br>Inicio</button>
+<button id="n-cart" onclick="go('cart')">🛒<br>Carrito <span class="badge" id="badge">0</span></button>
+<button id="n-wa" onclick="waDirect()">💬<br>WhatsApp</button>
+</nav>
+<div class="modal" id="passModal"><div class="modalbox">
+<h3>🔐 Panel de la dueña</h3><p>Escribe la contraseña para modificar la tienda.</p>
+<input id="passInput" type="password" inputmode="numeric" placeholder="Contraseña" onkeydown="if(event.key==='Enter')checkPass()">
+<button class="big blue" onclick="checkPass()">Entrar</button>
+<button class="big gray" onclick="closePass()">Cancelar</button>
+</div></div>
+<script>
+var DEFAULT_CATS=[
+ {n:'Aseo',e:'🧼'},{n:'Cárnicos',e:'🥩'},{n:'Confituras',e:'🍬'},
+ {n:'Perfumería',e:'🌸'},{n:'Belleza y Cosméticos',e:'💄'},{n:'Lácteos',e:'🧀'},
+ {n:'Bebidas y Licores',e:'🍾'}];
+var SEED=[
+ {n:'Jabón de baño',c:'Aseo',p:0,stock:10,s:1,d:'Ejemplo: edita precio y foto en el panel secreto'},
+ {n:'Pollo',c:'Cárnicos',p:0,stock:10,s:1,d:'Ejemplo'},
+ {n:'Caramelos',c:'Confituras',p:0,stock:10,s:1,d:'Ejemplo'},
+ {n:'Perfume',c:'Perfumería',p:0,stock:10,s:1,d:'Ejemplo'},
+ {n:'Labial',c:'Belleza y Cosméticos',p:0,stock:10,s:1,d:'Ejemplo'},
+ {n:'Queso',c:'Lácteos',p:0,stock:10,s:1,d:'Ejemplo'},
+ {n:'Refresco',c:'Bebidas y Licores',p:0,stock:10,s:1,d:'Ejemplo'}];
+var db; try{db=JSON.parse(localStorage.getItem('granPiedra')||'null')}catch(e){}
+if(!db||!db.items) db={items:SEED,wa:'',cart:{}};
+if(!db.cats||!db.cats.length) db.cats=DEFAULT_CATS.slice();
+if(!db.catsV16){db.cats.forEach(function(c){if(c.n.toLowerCase()==='líquidos'){c.n='Bebidas y Licores';c.e='🍾';}});db.items.forEach(function(it){if(it.c&&it.c.toLowerCase()==='líquidos')it.c='Bebidas y Licores';});if(!db.cats.some(function(c){return c.n.toLowerCase()==='bebidas y licores'}))db.cats.push({n:'Bebidas y Licores',e:'🍾'});db.catsV15=1;db.catsV16=1;}
+if(!db.pass) db.pass='1234';
+if(db.acceptTransfer===undefined) db.acceptTransfer=1;
+if(!db.transferInfo) db.transferInfo='';
+if(!db.dataUrl) db.dataUrl='https://solidsneik.github.io/catalogo-reyes378/mercadito/datos.json';
+if(!db.dataVersion) db.dataVersion=0;
+if(!db.dataUpdatedAt) db.dataUpdatedAt='';
+if(!Array.isArray(db.photos)) db.photos=[];
+db.items.forEach(function(it){
+ if(it.img&&!db.photos.some(function(p){return p.img===it.img}))
+  db.photos.push({img:it.img,name:it.n||'Foto guardada'});
+});
+db.items.forEach(function(it){
+ if(it.stock===undefined||it.stock===null) it.stock=it.s?10:0;
+ it.stock=Math.max(0,Number(it.stock)||0);
+ if(!db.cats.some(function(c){return c.n===it.c})) db.cats.push({n:it.c,e:'🛍️'});
+});
+var view='home',cat='Todos',adminUnlocked=false,payTransfer=false,logoTaps=0,logoTimer=null;
+function save(){localStorage.setItem('granPiedra',JSON.stringify(db))}
+save();
+var THEMES=['azul','verde','rojo','morado','dorado','oscuro'];
+var themeName=localStorage.getItem('granPiedraTheme')||'azul';
+if(THEMES.indexOf(themeName)<0)themeName='azul';
+function applyTheme(){document.body.className='t-'+themeName}
+function cycleTheme(){
+ var i=THEMES.indexOf(themeName);
+ themeName=THEMES[(i+1)%THEMES.length];
+ localStorage.setItem('granPiedraTheme',themeName);
+ applyTheme();
+}
+applyTheme();
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(p){return p>0?('$'+Number(p).toLocaleString('es-CU')+' CUP'):'Consultar precio'}
+function catEmoji(n){var c=db.cats.filter(function(x){return x.n===n})[0];return c?c.e:'🛍️'}
+function available(it){return !!it.s&&Number(it.stock)>0}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function cartCount(){var t=0;for(var k in db.cart)t+=db.cart[k];return t}
+function tapLogo(){
+ logoTaps++;clearTimeout(logoTimer);
+ logoTimer=setTimeout(function(){logoTaps=0},3000);
+ if(logoTaps>=5){logoTaps=0;
+  if(adminUnlocked)go('admin');
+  else{document.getElementById('passModal').className='modal on';
+   setTimeout(function(){document.getElementById('passInput').focus()},50);}}
+}
+function closePass(){document.getElementById('passModal').className='modal';document.getElementById('passInput').value=''}
+function checkPass(){
+ if(document.getElementById('passInput').value===String(db.pass)){
+  adminUnlocked=true;closePass();go('admin');
+ }else alert('Contraseña incorrecta');
+}
+function lockAdmin(){adminUnlocked=false;go('home');alert('Panel cerrado')}
+function applyPublishedData(d){
+ if(!d||!Array.isArray(d.items)||!d.items.length)throw new Error('datos vacíos');
+ var pass=db.pass;
+ db.items=d.items;
+ db.cats=(Array.isArray(d.cats)&&d.cats.length)?d.cats:DEFAULT_CATS.slice();
+ if(d.wa!==undefined)db.wa=d.wa;
+ if(d.acceptTransfer!==undefined)db.acceptTransfer=d.acceptTransfer?1:0;
+ if(d.transferInfo!==undefined)db.transferInfo=d.transferInfo;
+ db.pass=pass;
+ db.dataVersion=Number(d.version)||Date.now();
+ db.dataUpdatedAt=d.actualizado||new Date().toLocaleString('es-CU');
+ db.cart={};
+ db.items.forEach(function(it){
+  if(it.stock===undefined||it.stock===null)it.stock=it.s?10:0;
+  it.stock=Math.max(0,Number(it.stock)||0);
+  it.p=Math.max(0,Number(it.p)||0);
+  if(!db.cats.some(function(c){return c.n===it.c}))db.cats.push({n:it.c,e:'🛍️'});
+ });
+ save();
+}
+function updateFromInternet(){
+ var btn=document.getElementById('updateBtn');
+ var url=(db.dataUrl||'https://solidsneik.github.io/catalogo-reyes378/mercadito/datos.json');
+ var urls=[url];
+ if(url.indexOf('solidsneik.github.io')>=0)urls.push('https://raw.githubusercontent.com/Solidsneik/catalogo-reyes378/main/mercadito/datos.json');
+ btn.disabled=true;btn.textContent='⏳ Actualizando...';
+ var tryUrl=function(i){
+  var u=urls[i],sep=u.indexOf('?')>=0?'&':'?';
+  return fetch(u+sep+'t='+Date.now(),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .catch(function(e){if(i+1<urls.length)return tryUrl(i+1);throw e});
+ };
+ tryUrl(0)
+ .then(function(d){
+  btn.disabled=false;btn.textContent='🔄 Actualizar precios y disponibilidad';
+  var version=Number(d.version)||0;
+  if(version&&version<=Number(db.dataVersion||0)){
+   alert('✅ Ya tienes los precios y la disponibilidad al día.'+(db.dataUpdatedAt?'\nÚltima actualización: '+db.dataUpdatedAt:''));
+   return;
+  }
+  if(!confirm('Hay precios y disponibilidad nuevos'+(d.actualizado?' ('+d.actualizado+')':'')+'.\n¿Actualizar ahora? Se reemplaza la lista de este teléfono.'))return;
+  applyPublishedData(d);
+  view='home';render();window.scrollTo(0,0);
+  alert('✅ Precios y disponibilidad actualizados.\n'+db.items.length+' producto(s)'+(db.dataUpdatedAt?'\nFecha: '+db.dataUpdatedAt:''));
+ })
+ .catch(function(e){
+  btn.disabled=false;btn.textContent='🔄 Actualizar precios y disponibilidad';
+  alert('No se pudo actualizar. Revisa tu conexión a internet e inténtalo otra vez.'+(e&&e.message?'\n('+e.message+')':''));
+ });
+}
+function publishPayload(){
+ return {
+  version:Date.now(),
+  actualizado:new Date().toLocaleString('es-CU'),
+  cats:db.cats,items:db.items,wa:db.wa,
+  acceptTransfer:db.acceptTransfer,transferInfo:db.transferInfo
+ };
+}
+function copyPublishData(){
+ var txt=JSON.stringify(publishPayload());
+ var done=function(){alert('✅ Datos copiados.\nPégalos en un mensaje de WhatsApp para que se publiquen en internet. Después los clientes tocan 🔄 Actualizar.')};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done)});
+ }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+ var ta=document.createElement('textarea');
+ ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.focus();ta.select();
+ try{document.execCommand('copy');done()}
+ catch(e){prompt('Copia estos datos y envíalos para publicar:',txt)}
+ document.body.removeChild(ta);
+}
+function render(){
+ document.getElementById('badge').textContent=cartCount();
+ document.getElementById('n-home').className=(view==='home'?'on':'');
+ document.getElementById('n-cart').className=(view==='cart'?'on':'');
+ if(view==='home')renderHome();else if(view==='cart')renderCart();else renderAdmin();
+}
+function renderHome(){
+ var q=document.getElementById('q').value.toLowerCase();
+ var all=['Todos'].concat(db.cats.map(function(c){return c.n}));
+ if(all.indexOf(cat)<0)cat='Todos';
+ var h='<figure class="entrada"><img src="entrada.jpg" alt="Entrada del Mercadito Gran Piedra"><figcaption>📍 Nuestra entrada · Mercadito Gran Piedra</figcaption></figure>';
+ h+='<div class="chips">'+all.map(function(c){
+   var label=c==='Todos'?'🛍️ Todos':catEmoji(c)+' '+esc(c);
+   return '<button class="chip'+(cat===c?' on':'')+'" data-cat="'+esc(c)+'" onclick="cat=this.dataset.cat;render()">'+label+'</button>'}).join('')+'</div>';
+ h+='<h2>'+(cat==='Todos'?'Productos destacados':esc(catEmoji(cat)+' '+cat))+'</h2>';
+ var list=db.items.map(function(it,i){return[it,i]}).filter(function(x){
+   return (cat==='Todos'||x[0].c===cat)&&(!q||x[0].n.toLowerCase().indexOf(q)>=0)});
+ if(!list.length)h+='<div class="empty">No hay productos aquí todavía.</div>';
+ h+='<div class="grid">'+list.map(function(x){var it=x[0],i=x[1],ok=available(it);
+  var stockTxt=!ok?'● Agotado':(it.stock<=5?'⚠️ Quedan solo '+it.stock:'● Disponible · quedan '+it.stock);
+  return '<div class="card"><div class="ph">'+(it.img?'<img src="'+it.img+'">':catEmoji(it.c))+'</div>'+
+  '<div class="cat">'+esc(it.c)+'</div><div class="name">'+esc(it.n)+'</div>'+
+  (it.d?'<div style="font-size:12px;color:#667">'+esc(it.d)+'</div>':'')+
+  '<div class="price">'+money(it.p)+'</div>'+
+  '<div class="stock'+(!ok?' no':(it.stock<=5?' low':''))+'">'+stockTxt+'</div>'+
+  '<button class="add" '+(ok?'':'disabled')+' onclick="addCart('+i+')">＋ Agregar</button></div>'}).join('')+'</div>';
+ document.getElementById('view').innerHTML=h;
+}
+function addCart(i){
+ var it=db.items[i];if(!available(it))return;
+ if((db.cart[i]||0)>=it.stock){alert('Solo quedan '+it.stock+' de '+it.n);return}
+ db.cart[i]=(db.cart[i]||0)+1;save();render()}
+function setQty(i,d){
+ var it=db.items[i];
+ if(d>0&&it&&(db.cart[i]||0)>=it.stock){alert('Solo quedan '+it.stock+' de '+it.n);return}
+ db.cart[i]=(db.cart[i]||0)+d;if(db.cart[i]<=0)delete db.cart[i];save();render()}
+function renderCart(){
+ var keys=Object.keys(db.cart),h='<div class="panel"><h2 style="padding:0 0 12px">🛒 Mi carrito</h2>',total=0,sinPrecio=false;
+ if(!keys.length)h+='<div class="empty">Tu carrito está vacío.</div>';
+ keys.forEach(function(k){var it=db.items[k];if(!it)return;var q=db.cart[k];
+  if(it.p>0)total+=it.p*q;else sinPrecio=true;
+  h+='<div class="row"><div><b>'+esc(it.n)+'</b><br><span class="price" style="font-size:15px">'+money(it.p)+'</span>'+
+  '<br><small class="stock'+(available(it)?'':' no')+'">'+(available(it)?'Quedan '+it.stock:'Agotado')+'</small></div>'+
+  '<div class="qty"><button onclick="setQty('+k+',-1)">−</button> <b>'+q+'</b> <button onclick="setQty('+k+',1)">＋</button></div></div>'});
+ if(keys.length){
+  h+='<div class="total">Total'+(sinPrecio?' (sin productos a consultar)':'')+': $'+total.toLocaleString('es-CU')+' CUP</div>';
+  if(db.acceptTransfer){
+   h+='<div class="paybox"><label><input type="checkbox" id="payTransfer" '+(payTransfer?'checked':'')+
+   ' onchange="payTransfer=this.checked;render()"> 💳 Pago por transferencia</label>';
+   if(payTransfer)h+='<div class="transferinfo">'+(db.transferInfo?esc(db.transferInfo):'La tienda te confirmará los datos de la transferencia por WhatsApp.')+'</div>';
+   h+='</div>';
+  }
+  h+='<button class="big" onclick="order()">Pedir por WhatsApp</button>';
+  h+='<button class="big gray" onclick="if(confirm(\'¿Vaciar carrito?\')){db.cart={};save();render()}">Vaciar carrito</button>';
+ }
+ document.getElementById('view').innerHTML=h+'</div>';
+}
+function waNumber(){return (db.wa||'').replace(/\D/g,'')}
+function waDirect(){
+ var num=waNumber();
+ if(!num){alert('El WhatsApp de la tienda aún no está configurado.');return}
+ location.href='https://wa.me/'+num+'?text='+encodeURIComponent('Hola Mercadito Gran Piedra, quiero información.');
+}
+function order(){
+ var num=waNumber();
+ if(!num){alert('El WhatsApp de la tienda aún no está configurado.');return}
+ var lines=['Hola Mercadito Gran Piedra, quiero pedir:'],total=0;
+ Object.keys(db.cart).forEach(function(k){var it=db.items[k];if(!it)return;
+  lines.push('• '+db.cart[k]+' x '+it.n+(it.p>0?' — $'+(it.p*db.cart[k]).toLocaleString('es-CU'):' — precio a consultar'));
+  if(it.p>0)total+=it.p*db.cart[k]});
+ lines.push('Total: $'+total.toLocaleString('es-CU')+' CUP');
+ lines.push('Pago: '+((db.acceptTransfer&&payTransfer)?'Transferencia':'Efectivo'));
+ if(db.acceptTransfer&&payTransfer&&db.transferInfo)lines.push('Datos transferencia: '+db.transferInfo);
+ location.href='https://wa.me/'+num+'?text='+encodeURIComponent(lines.join('\n'));
+}
+var editIdx=-1,pendingImg='',photoTargetIdx=-1;
+function renderAdmin(){
+ if(!adminUnlocked){view='home';renderHome();return}
+ var h='<div class="panel"><h2 style="padding:0 0 6px">⚙️ Panel de la dueña</h2>'+
+ '<p class="note" style="padding:0 0 12px">Solo tú puedes modificar categorías, productos, precios y stock. Todo se guarda en este teléfono.</p>'+
+ '<button class="big gray" onclick="lockAdmin()">🔒 Cerrar panel</button>'+
+ '<h2 style="padding:18px 0 8px">📂 Categorías (pestañas)</h2>';
+ db.cats.forEach(function(c,i){
+  var count=db.items.filter(function(it){return it.c===c.n}).length;
+  h+='<div class="catrow"><div class="line">'+
+  '<input class="emoji" id="cat-e-'+i+'" maxlength="4" value="'+esc(c.e)+'">'+
+  '<input class="cname" id="cat-n-'+i+'" value="'+esc(c.n)+'">'+
+  '<button class="mini" onclick="saveCat('+i+')">💾</button></div>'+
+  '<div class="line" style="margin-top:8px"><small style="flex:1">'+count+' producto(s)</small>'+
+  '<button class="mini" onclick="moveCat('+i+',-1)">↑</button>'+
+  '<button class="mini" onclick="moveCat('+i+',1)">↓</button>'+
+  '<button class="mini" onclick="delCat('+i+')">🗑️ Borrar</button></div></div>'});
+ h+='<label>Nueva categoría</label><div class="catrow"><div class="line">'+
+ '<input class="emoji" id="new-cat-e" maxlength="4" placeholder="🛍️">'+
+ '<input class="cname" id="new-cat-n" placeholder="Nombre de la categoría">'+
+ '<button class="mini" onclick="addCat()">＋</button></div></div>'+
+ '<h2 style="padding:18px 0 8px">💬 WhatsApp y pagos</h2>'+
+ '<label>WhatsApp para pedidos (con código de país, ej. 53...)</label>'+
+ '<input id="wa" inputmode="tel" value="'+esc(db.wa)+'" placeholder="53xxxxxxxx">'+
+ '<label><input type="checkbox" id="acceptTransfer" '+(db.acceptTransfer?'checked':'')+' style="width:auto"> Aceptar pago por transferencia</label>'+
+ '<label>Datos para la transferencia (tarjeta, titular, etc.)</label>'+
+ '<textarea id="transferInfo" rows="3" placeholder="Ej. Tarjeta 9227... · Titular: ...">'+esc(db.transferInfo)+'</textarea>'+
+ '<button class="big blue" onclick="saveSettings()">Guardar WhatsApp y pagos</button>'+
+ '<h2 style="padding:18px 0 8px">🌐 Publicar precios y disponibilidad</h2>'+
+ '<p class="note" style="padding:0 0 10px">Cuando cambies precios o stock, toca este botón, pega los datos en WhatsApp y envíalos para publicarlos. Luego cada cliente toca 🔄 Actualizar en su teléfono y ve lo nuevo. Tu contraseña NO va en esos datos.</p>'+
+ (db.dataUpdatedAt?'<p class="note" style="padding:0 0 10px">Última actualización bajada en este teléfono: '+esc(db.dataUpdatedAt)+'</p>':'')+
+ '<button class="big yellow" onclick="copyPublishData()">📤 Copiar datos para publicar</button>'+
+ '<label style="display:block;margin-top:12px">Dirección de datos en internet</label>'+
+ '<input id="dataUrl" value="'+esc(db.dataUrl)+'">'+
+ '<button class="big blue" onclick="saveDataUrl()">Guardar dirección</button>'+
+ '<h2 style="padding:18px 0 8px">🔐 Contraseña del panel</h2>'+
+ '<label>Nueva contraseña</label><input id="newPass" type="password" placeholder="Déjala vacía para no cambiarla">'+
+ '<button class="big blue" onclick="changePass()">Cambiar contraseña</button>'+
+ '<h2 style="padding:18px 0 8px">'+(editIdx>=0?'Editar producto':'＋ Nuevo producto')+'</h2>'+
+ '<label>Nombre</label><input id="f-n">'+
+ '<label>Categoría</label><select id="f-c">'+db.cats.map(function(c){return '<option value="'+esc(c.n)+'">'+esc(c.e+' '+c.n)+'</option>'}).join('')+'</select>'+
+ '<label>Precio CUP (número, 0 = consultar)</label><input id="f-p" type="number" inputmode="numeric" min="0" step="1" value="0">'+
+ '<label>Stock disponible (cantidad)</label><input id="f-stock" type="number" inputmode="numeric" min="0" step="1" value="10">'+
+ '<label>Descripción</label><input id="f-d" placeholder="Ej. paquete de 1 kg">'+
+ '<label>Foto del producto</label>'+
+ '<div class="photobtns"><button type="button" class="cambtn" onclick="document.getElementById(\'f-camera\').click()">📷 Tomar foto ahora</button>'+
+ '<button type="button" class="galbtn" onclick="document.getElementById(\'f-img\').click()">🖼️ Elegir de la galería</button></div>'+
+ '<input id="f-camera" type="file" accept="image/*" capture="environment" style="display:none" onchange="readImg(this)">'+
+ '<input id="f-img" type="file" accept="image/*" style="display:none" onchange="readImg(this)">'+
+ '<div id="photoPreview"></div>'+
+ (db.photos.length?'<label>♻️ Fotos guardadas para reutilizar ('+db.photos.length+')</label>'+
+ '<p class="note" style="padding:0 0 4px">Toca una foto guardada para usarla en este producto.</p>'+
+ '<div class="savedphotos">'+db.photos.map(function(p,i){
+  return '<div class="savedphoto"><img src="'+p.img+'" alt="'+esc(p.name||'Foto guardada')+'" title="'+esc(p.name||'')+'" onclick="useSavedPhoto('+i+')">'+
+  '<button type="button" onclick="delSavedPhoto('+i+')" title="Quitar de guardadas">×</button></div>'}).join('')+'</div>':'')+
+ '<label><input type="checkbox" id="f-s" checked style="width:auto"> Disponible para la venta</label>'+
+ '<button class="big yellow" onclick="saveItem()">Guardar producto</button>';
+ if(editIdx>=0)h+='<button class="big gray" onclick="editIdx=-1;pendingImg=\'\';render()">Cancelar edición</button>';
+ h+='<h2 style="padding:18px 0 8px">Mercancía ('+db.items.length+')</h2>'+
+ '<p class="note" style="padding:0 0 10px">Precio y stock se pueden cambiar directo en cada producto. Con 📷 tomas la foto al momento y queda guardada en ese producto.</p>'+
+ '<input id="row-camera" type="file" accept="image/*" capture="environment" style="display:none" onchange="readImg(this)">';
+ db.items.forEach(function(it,i){
+  h+='<div class="row"><div style="flex:1;min-width:180px"><b>'+esc(it.n)+'</b><br><small>'+esc(it.c)+' · '+(available(it)?'Disponible':'Agotado')+'</small></div>'+
+  '<div><button class="chip" onclick="photoForItem('+i+')" title="Tomar foto con la cámara">📷</button> <button class="chip" onclick="editItem('+i+')">✏️</button> <button class="chip" onclick="delItem('+i+')">🗑️</button></div>'+
+  '<div class="quick"><label>Precio CUP<input type="number" inputmode="numeric" min="0" step="1" value="'+(Number(it.p)||0)+'" onchange="quickPrice('+i+',this.value)"></label>'+
+  '<label>Stock<input type="number" inputmode="numeric" min="0" step="1" value="'+(Number(it.stock)||0)+'" onchange="quickStock('+i+',this.value)"></label></div></div>'});
+ h+='<button class="big gray" onclick="exportData()">💾 Copia de seguridad</button>'+
+ '<label style="display:block;margin-top:10px">Restaurar copia</label><input type="file" accept=".json" onchange="importData(this)"></div>';
+ document.getElementById('view').innerHTML=h;
+ if(editIdx>=0){var it=db.items[editIdx];
+  document.getElementById('f-n').value=it.n;document.getElementById('f-c').value=it.c;
+  document.getElementById('f-p').value=it.p;document.getElementById('f-stock').value=it.stock;
+  document.getElementById('f-d').value=it.d||'';
+  document.getElementById('f-s').checked=!!it.s;
+  if(it.img)showPhotoPreview(it.img,'Foto actual del producto');}
+}
+function validCatName(name,exceptIdx){
+ if(!name){alert('Pon el nombre de la categoría');return false}
+ if(name.toLowerCase()==='todos'){alert('“Todos” ya existe');return false}
+ var dup=db.cats.some(function(c,i){return i!==exceptIdx&&c.n.toLowerCase()===name.toLowerCase()});
+ if(dup){alert('Esa categoría ya existe');return false}
+ return true;
+}
+function addCat(){
+ var name=document.getElementById('new-cat-n').value.trim();
+ var emoji=document.getElementById('new-cat-e').value.trim()||'🛍️';
+ if(!validCatName(name,-1))return;
+ db.cats.push({n:name,e:emoji});save();render();alert('Categoría agregada');
+}
+function saveCat(i){
+ var old=db.cats[i].n;
+ var name=document.getElementById('cat-n-'+i).value.trim();
+ var emoji=document.getElementById('cat-e-'+i).value.trim()||'🛍️';
+ if(!validCatName(name,i))return;
+ db.cats[i]={n:name,e:emoji};
+ db.items.forEach(function(it){if(it.c===old)it.c=name});
+ if(cat===old)cat=name;
+ save();render();alert('Categoría guardada');
+}
+function moveCat(i,d){
+ var j=i+d;if(j<0||j>=db.cats.length)return;
+ var t=db.cats[i];db.cats[i]=db.cats[j];db.cats[j]=t;save();render();
+}
+function delCat(i){
+ if(db.cats.length<=1){alert('Debe quedar al menos una categoría');return}
+ var name=db.cats[i].n;
+ var count=db.items.filter(function(it){return it.c===name}).length;
+ var dest=db.cats[i===0?1:0].n;
+ var msg=count?('¿Borrar “'+name+'”? Sus '+count+' producto(s) pasarán a “'+dest+'”.'):('¿Borrar “'+name+'”?');
+ if(!confirm(msg))return;
+ db.items.forEach(function(it){if(it.c===name)it.c=dest});
+ db.cats.splice(i,1);if(cat===name)cat='Todos';
+ save();render();alert('Categoría borrada');
+}
+function saveSettings(){
+ db.wa=document.getElementById('wa').value.trim();
+ db.acceptTransfer=document.getElementById('acceptTransfer').checked?1:0;
+ db.transferInfo=document.getElementById('transferInfo').value.trim();
+ save();alert('WhatsApp y pagos guardados');
+}
+function saveDataUrl(){
+ var u=document.getElementById('dataUrl').value.trim();
+ if(!u){alert('Pon la dirección de datos');return}
+ db.dataUrl=u;db.dataVersion=0;save();alert('Dirección guardada');
+}
+function changePass(){
+ var p=document.getElementById('newPass').value.trim();
+ if(!p){alert('Escribe la nueva contraseña');return}
+ db.pass=p;save();render();alert('Contraseña cambiada. Guárdala bien.');
+}
+function quickPrice(i,v){db.items[i].p=Math.max(0,Number(v)||0);save();render()}
+function quickStock(i,v){db.items[i].stock=Math.max(0,Math.floor(Number(v)||0));save();render()}
+function showPhotoPreview(src,txt){
+ var box=document.getElementById('photoPreview');if(!box)return;
+ box.innerHTML='<img src="'+src+'" alt="Foto del producto"><p>✅ '+esc(txt||'Foto lista')+'</p>';
+}
+function rememberPhoto(data,name){
+ if(!Array.isArray(db.photos))db.photos=[];
+ if(!db.photos.some(function(p){return p.img===data})){
+  db.photos.unshift({img:data,name:name||'Foto guardada'});
+  if(db.photos.length>60)db.photos=db.photos.slice(0,60);
+ }
+}
+function useSavedPhoto(i){
+ var p=db.photos[i];if(!p)return;
+ pendingImg=p.img;photoTargetIdx=-1;
+ showPhotoPreview(p.img,'Foto guardada lista para reutilizar. Toca «Guardar producto».');
+}
+function delSavedPhoto(i){
+ if(!confirm('¿Quitar esta foto de las guardadas? El producto que ya la usa no pierde su foto.'))return;
+ db.photos.splice(i,1);save();render();
+}
+function photoForItem(i){
+ photoTargetIdx=i;
+ document.getElementById('row-camera').click();
+}
+function readImg(inp){
+ var f=inp.files&&inp.files[0];
+ inp.value='';
+ if(!f){photoTargetIdx=-1;return}
+ var r=new FileReader();
+ r.onload=function(){var img=new Image();
+  img.onload=function(){
+   var c=document.createElement('canvas'),m=700,s=Math.min(1,m/Math.max(img.width,img.height));
+   c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   var data=c.toDataURL('image/jpeg',.82);
+   if(photoTargetIdx>=0&&db.items[photoTargetIdx]){
+    db.items[photoTargetIdx].img=data;
+    rememberPhoto(data,db.items[photoTargetIdx].n);
+    var name=db.items[photoTargetIdx].n;
+    photoTargetIdx=-1;save();render();
+    alert('Foto guardada en '+name);
+   }else{
+    pendingImg=data;
+    rememberPhoto(data,document.getElementById('f-n')?document.getElementById('f-n').value.trim():'Foto guardada');
+    save();
+    showPhotoPreview(data,'Foto lista. Toca «Guardar producto» para dejarla puesta.');
+   }
+  };
+  img.onerror=function(){photoTargetIdx=-1;alert('No se pudo leer esa foto. Inténtalo otra vez.')};
+  img.src=r.result};
+ r.onerror=function(){photoTargetIdx=-1;alert('No se pudo leer esa foto. Inténtalo otra vez.')};
+ r.readAsDataURL(f)}
+function saveItem(){
+ var n=document.getElementById('f-n').value.trim();if(!n){alert('Pon el nombre');return}
+ var it={n:n,c:document.getElementById('f-c').value,
+  p:Math.max(0,Number(document.getElementById('f-p').value)||0),
+  stock:Math.max(0,Math.floor(Number(document.getElementById('f-stock').value)||0)),
+  d:document.getElementById('f-d').value.trim(),s:document.getElementById('f-s').checked?1:0};
+ if(pendingImg)it.img=pendingImg;
+ else if(editIdx>=0&&db.items[editIdx].img)it.img=db.items[editIdx].img;
+ if(editIdx>=0)db.items[editIdx]=it;else db.items.unshift(it);
+ editIdx=-1;pendingImg='';db.cart={};save();render();alert('Producto guardado')}
+function editItem(i){editIdx=i;pendingImg='';photoTargetIdx=-1;render();
+ var el=document.getElementById('f-n');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+function delItem(i){if(confirm('¿Borrar '+db.items[i].n+'?')){db.items.splice(i,1);db.cart={};save();render()}}
+function exportData(){var copy=JSON.parse(JSON.stringify(db));delete copy.pass;
+ var b=new Blob([JSON.stringify(copy)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mercadito-gran-piedra-copia.json';a.click()}
+function importData(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(d.items){var oldPass=db.pass;db=d;
+  if(!db.cats||!db.cats.length)db.cats=DEFAULT_CATS.slice();
+  db.pass=oldPass||'1234';
+  if(!db.dataUrl)db.dataUrl='https://solidsneik.github.io/catalogo-reyes378/mercadito/datos.json';
+  db.items.forEach(function(it){if(it.stock===undefined)it.stock=it.s?10:0});
+  save();render();alert('Copia restaurada')}}catch(e){alert('Archivo no válido')}};
+ r.readAsText(f)}
+render();
+</script><script>
+// Aviso solo en iPhone/iPad con Safari y aun sin instalar
+(function(){var ua=navigator.userAgent||'';
+ var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var instalada=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ if(ios&&!instalada)document.getElementById('iosInstall').style.display='block';
+ if('serviceWorker' in navigator){window.addEventListener('load',function(){
+  navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script></body></html>
