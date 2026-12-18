@@ -1,5 +1,5 @@
 {
- "version": "2026-12-18-esref-tek",
+ "version": "2026-12-18-dune-parte-3",
  "adiciones": [
   [
    "Series",
@@ -600,6 +600,32 @@
    "2026-12-18",
    null,
    0
+  ],
+  [
+   "Películas",
+   "Dune: Parte 3",
+   2026,
+   0,
+   "Ciencia ficción, Aventura",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/dune-parte-3-poster.jpg",
+   "Casi dos décadas después de tomar el control del Imperio, Paul Atreides gobierna como emperador mientras distintas facciones conspiran para derribar su tiranía. Adaptación de El Mesías de Dune, de Frank Herbert, y conclusión de la trilogía de Denis Villeneuve. Distribuidora: Warner Bros. Pictures. Estreno en cines el 18 de diciembre de 2026.",
+   "Copia de Cine",
+   "Castellano",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/dune-parte-3-banner.jpg",
+   "Dune: Part Three",
+   [
+    "Timothée Chalamet",
+    "Zendaya",
+    "Florence Pugh",
+    "Jason Momoa",
+    "Rebecca Ferguson",
+    "Anya Taylor-Joy",
+    "Robert Pattinson",
+    "Javier Bardem",
+    "Josh Brolin",
+    "Charlotte Rampling"
+   ],
+   "2026-12-18"
   ]
  ],
  "eliminados": [
