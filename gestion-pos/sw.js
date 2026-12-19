@@ -1,5 +1,5 @@
-// Gestion POS PWA v1 (iPhone instalable, datos locales en el telefono)
-var CACHE='gestion-pos-v1';
+// Gestion POS PWA v2 (iPhone instalable, datos locales en el telefono)
+var CACHE='gestion-pos-v2';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png',
  './icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
