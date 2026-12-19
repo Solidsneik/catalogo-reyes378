@@ -793,6 +793,57 @@ function makePdfBlob(items){
  pdf+="trailer\n<< /Size "+(maxObj+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
  return new Blob([pdf],{type:"application/pdf"});
 }
+function splitSalesByMethod(sales){
+ var cash={},transfer={},cashTotal=0,transferTotal=0,mixed=false;
+ function bucket(map,l,q,amount,isMixed){
+  if(q<=0&&amount<=0)return;
+  var key=l.n+"|"+l.p+"|"+(l.u||"u")+"|"+(l.byWeight?1:0)+"|"+(isMixed?1:0);
+  if(!map[key])map[key]={n:l.n,p:l.p,u:l.u||"u",byWeight:!!l.byWeight,q:0,amount:0,mixed:!!isMixed};
+  map[key].q+=q;map[key].amount+=amount;
+ }
+ (sales||[]).forEach(function(s){
+  var total=Number(s.total)||0;if(total<=0)return;
+  var cashPart=s.cashPart!=null?Number(s.cashPart)||0:(s.method=="transferencia"?0:total);
+  var transferPart=s.transferPart!=null?Number(s.transferPart)||0:(s.method=="transferencia"?total:0);
+  cashPart=Math.max(0,Math.min(cashPart,total));
+  transferPart=Math.max(0,Math.min(transferPart,total-cashPart));
+  var isMixed=cashPart>0&&transferPart>0;if(isMixed)mixed=true;
+  var cashFrac=cashPart/total;
+  (s.lines||[]).forEach(function(l){
+   var amount=(Number(l.p)||0)*(Number(l.q)||0);
+   var cashAmount=isMixed?amount*cashFrac:(cashPart>0?amount:0);
+   var cashQ=isMixed?(Number(l.q)||0)*cashFrac:(cashPart>0?Number(l.q)||0:0);
+   bucket(cash,l,cashQ,cashAmount,isMixed);
+   bucket(transfer,l,(Number(l.q)||0)-cashQ,amount-cashAmount,isMixed);
+  });
+  cashTotal+=cashPart;transferTotal+=transferPart;
+ });
+ function rows(map){return Object.keys(map).map(function(k){return map[k]})
+  .sort(function(a,b){return b.amount-a.amount})}
+ return{cash:rows(cash),transfer:rows(transfer),cashTotal:cashTotal,transferTotal:transferTotal,mixed:mixed};
+}
+function splitLineText(r){
+ var qty=r.byWeight?fmtQ(r.q)+" lb":fmtQ(r.q)+(r.u&&r.u!="u"?" "+r.u:"");
+ return qty+" "+r.n+" "+money(r.p)+(r.byWeight?"/lb":"")+" —— "+money(r.amount)+
+  (r.mixed?" (parte de venta mixta)":"");
+}
+function splitSalesText(sales){
+ var sp=splitSalesByMethod(sales),out=[];
+ out.push("Venta en efectivo");
+ if(sp.cash.length)sp.cash.forEach(function(r){out.push(splitLineText(r))});
+ else out.push("Sin ventas en efectivo.");
+ out.push("Total efectivo: "+money(sp.cashTotal));
+ out.push("");
+ out.push("Venta en transferencia");
+ if(sp.transfer.length)sp.transfer.forEach(function(r){out.push(splitLineText(r))});
+ else out.push("Sin ventas por transferencia.");
+ out.push("Total transferencia: "+money(sp.transferTotal));
+ if(sp.mixed){
+  out.push("");
+  out.push("Nota ventas mixtas: cada producto de una venta mixta se reparte en proporción a lo pagado en efectivo y por transferencia, por eso puede aparecer en ambas secciones con cantidades parciales. La suma de las dos partes es la venta real, sin duplicar.");
+ }
+ return out.join("\n");
+}
 function buildClosePdf(day,t,expected,counted,diff,txt){
  var d=dayDetail(day),lines=[];
  function add(text,size,bold,gap){lines.push({t:text,s:size||11,b:!!bold,g:gap||0})}
@@ -808,11 +859,16 @@ function buildClosePdf(day,t,expected,counted,diff,txt){
  add("Esperado en caja: "+money(expected),12,true,2);
  add("Contado en caja: "+money(counted),12,true,2);
  add("Diferencia: "+money(diff),12,true,10);
- add("Productos vendidos",13,true,4);
- if(d.prods.length)d.prods.forEach(function(n){
-  var p=d.byProd[n];
-  add("- "+fmtQ(p.q)+" "+p.u+" de "+n+" — "+money(p.amount));
- });else add("Sin ventas registradas ese día.");
+ var sp=splitSalesByMethod(d.ok);
+ add("Venta en efectivo",13,true,4);
+ if(sp.cash.length)sp.cash.forEach(function(r){add(splitLineText(r))});
+ else add("Sin ventas en efectivo.");
+ add("Total efectivo: "+money(sp.cashTotal),12,true,8);
+ add("Venta en transferencia",13,true,4);
+ if(sp.transfer.length)sp.transfer.forEach(function(r){add(splitLineText(r))});
+ else add("Sin ventas por transferencia.");
+ add("Total transferencia: "+money(sp.transferTotal),12,true,4);
+ if(sp.mixed)add("Nota ventas mixtas: cada producto de una venta mixta se reparte en proporción a lo pagado en efectivo y por transferencia, por eso puede aparecer en ambas secciones con cantidades parciales. La suma de las dos partes es la venta real, sin duplicar.",10,false,4);
  if(d.ex.length){
   add("",11,false,6);add("Gastos / retiros",13,true,4);
   d.ex.forEach(function(x){add("- "+x.note+" — -"+money(x.amount))});
@@ -868,7 +924,8 @@ function closeDay(day,countedOverride){
  var left=unclosedDays().length;
  var txt="Mercadito Gran Piedra — Cierre "+fmtDay(day)+"\nTotal vendido: "+money(t.total)+
   "\nEfectivo: "+money(t.cash)+" · Transferencias: "+money(t.transfer)+
-  "\nEsperado en caja: "+money(expected)+"\nContado: "+money(counted)+"\nDiferencia: "+money(diff);
+  "\n\n"+splitSalesText(salesOn(day))+
+  "\n\nEsperado en caja: "+money(expected)+"\nContado: "+money(counted)+"\nDiferencia: "+money(diff);
  lastClosePdf=buildClosePdf(day,t,expected,counted,diff,txt);
  $("sheet").innerHTML="<h3>🔒 "+fmtDay(day)+" cerrado</h3><pre>"+esc(txt)+"</pre>"+
   (left?'<div class="warn">Todavía quedan <b>'+left+" día(s) por cerrar</b>. Puedes seguir cerrándolos ahora mismo.</div>":"")+
@@ -937,8 +994,7 @@ function daySummaryText(day,d){
   "Ganancia estimada: "+money(d.t.profit)+"\n"+
   "Caja: inicial "+money(d.opening)+" · gastos −"+money(d.exTotal)+" · esperado "+money(d.expected);
  if(d.close)txt+="\nCierre guardado: contado "+money(d.close.counted)+" · diferencia "+money(d.close.counted-d.close.expected);
- if(d.prods.length)txt+="\nProductos vendidos:\n"+d.prods.map(function(n){
-   return fmtQ(d.byProd[n].q)+" "+d.byProd[n].u+" de "+n+" — "+money(d.byProd[n].amount)}).join("\n");
+ txt+="\n\n"+splitSalesText(d.ok);
  if(d.ex.length)txt+="\nGastos / retiros:\n"+d.ex.map(function(x){return x.note+" — −"+money(x.amount)}).join("\n");
  if(d.cancelled.length)txt+="\nVentas canceladas: "+d.cancelled.length;
  return txt;
@@ -1291,7 +1347,7 @@ function vCfg(){
  '<button class="btn gray block" onclick="saveInvSyncUrl()">Guardar dirección</button>'+
  '<label>Clave de publicación (solo dueña, se guarda en este equipo)</label><input id="gpToken" type="password" placeholder="Pégala una sola vez" value="">'+
  '<button class="btn gray block" onclick="saveGpToken()">Guardar clave</button></div>'+
- '<p class="muted">Gran Piedra Gestión v1.6 · ventas y caja se guardan en este teléfono.</p>';
+ '<p class="muted">Gran Piedra Gestión v1.7 · ventas y caja se guardan en este teléfono.</p>';
 }
 function saveGpToken(){var v=$("gpToken").value.trim();try{if(v)localStorage.setItem("gpGithubToken",v);else localStorage.removeItem("gpGithubToken")}catch(e){}alert(v?"Clave guardada en este equipo. Ya puedes tocar Actualizar inventario.":"Clave borrada de este equipo.")}
 function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
