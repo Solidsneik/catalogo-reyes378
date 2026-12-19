@@ -1216,7 +1216,7 @@ function uploadInvGithub(){
    if(r.status==409||r.status==422)
     throw new Error("conflicto");
    if(!r.ok)throw new Error("put-"+r.status);
-   alert("☁️ Inventario subido a internet ("+pack.products.length+
+   alert("☁️ Inventario Actualizado Correctamente ("+pack.products.length+
     " producto(s)). La dependiente ya puede tocar «Actualizar inventario» en su teléfono.");
    closeModal()})
   .catch(function(e){
@@ -1251,7 +1251,7 @@ function vCfg(){
  '<button class="btn gray block" onclick="saveInvSyncUrl()">Guardar dirección</button>'+
  '<label>Clave de publicación (solo dueña, se guarda en este equipo)</label><input id="gpToken" type="password" placeholder="Pégala una sola vez" value="">'+
  '<button class="btn gray block" onclick="saveGpToken()">Guardar clave</button></div>'+
- '<p class="muted">Gran Piedra Gestión v1.4 · ventas y caja se guardan en este teléfono.</p>';
+ '<p class="muted">Gran Piedra Gestión v1.5 · ventas y caja se guardan en este teléfono.</p>';
 }
 function saveGpToken(){var v=$("gpToken").value.trim();try{if(v)localStorage.setItem("gpGithubToken",v);else localStorage.removeItem("gpGithubToken")}catch(e){}alert(v?"Clave guardada en este equipo. Ya puedes tocar Actualizar inventario.":"Clave borrada de este equipo.")}
 function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
