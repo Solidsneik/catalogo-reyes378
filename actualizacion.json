@@ -1,5 +1,5 @@
 {
- "version": "2026-12-19-novelas-turcas",
+ "version": "2026-12-19-masterchef-junior",
  "adiciones": [
   [
    "Series",
@@ -2621,6 +2621,27 @@
     "Mert Turak"
    ],
    "2026-12-01",
+   null,
+   0
+  ],
+  [
+   "Realities/Otros",
+   "MasterChef Junior España",
+   2026,
+   12,
+   "Reality, Cocina",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/masterchef-junior-espana-2026-poster.jpg",
+   "16 aspirantes de 8 a 12 años compiten en pruebas de cocina y juegos inspirados en el universo Disney, con exteriores en castillos medievales y Disneyland París, por el trofeo y 12.000 euros. Temporada 12, nueva etapa en Disney+ tras 11 temporadas en La 1, estrenada el 18 de diciembre de 2026, con 5 programas y final el 6 de enero. Disponible capítulo 1. Distribuidora: Disney+.",
+   "",
+   "Castellano",
+   "https://solidsneik.github.io/catalogo-reyes378/posters/masterchef-junior-espana-2026-banner.jpg",
+   "MasterChef Junior Spain / MasterChef Junior España",
+   [
+    "Pepe Rodríguez",
+    "Jordi Cruz",
+    "Delicious Martha"
+   ],
+   "2026-12-19",
    null,
    0
   ]
