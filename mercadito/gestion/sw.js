@@ -1,5 +1,5 @@
 // Gran Piedra Gestion PWA v1 (iPhone instalable, datos locales en el telefono)
-var CACHE='gran-piedra-gestion-v5';
+var CACHE='gran-piedra-gestion-v6';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png',
  './icon-192.png','./icon-512.png','./banner-nombre.jpg','./logo-gran-piedra.jpg'];
 self.addEventListener('install',function(e){
