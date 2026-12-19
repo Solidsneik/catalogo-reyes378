@@ -822,30 +822,32 @@ function buildClosePdf(day,t,expected,counted,diff,txt){
  add("Generado: "+fmtDate(Date.now()));
  return{day:day,filename:"cierre-gran-piedra-"+day+".pdf",lines:lines,txt:txt};
 }
-function pdfBase64(){var b=makePdfBlob(lastClosePdf.lines);return b.arrayBuffer().then(function(buf){var bytes=new Uint8Array(buf),bin="";for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(bin)})}
-function downloadClosePdf(){
- if(!lastClosePdf)return;
- if(window.AndroidBridge&&AndroidBridge.savePdf){pdfBase64().then(function(b64){AndroidBridge.savePdf(b64,lastClosePdf.filename)});return}
- var url=URL.createObjectURL(makePdfBlob(lastClosePdf.lines));
+function pdfBase64(pdf){var b=makePdfBlob(pdf.lines);return b.arrayBuffer().then(function(buf){var bytes=new Uint8Array(buf),bin="";for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(bin)})}
+function downloadPdfFile(pdf){
+ if(!pdf)return;
+ if(window.AndroidBridge&&AndroidBridge.savePdf){pdfBase64(pdf).then(function(b64){AndroidBridge.savePdf(b64,pdf.filename)});return}
+ var url=URL.createObjectURL(makePdfBlob(pdf.lines));
  var a=document.createElement("a");
- a.href=url;a.download=lastClosePdf.filename;
+ a.href=url;a.download=pdf.filename;
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(url)},4000);
 }
-function shareClosePdf(){
- if(!lastClosePdf)return;
- if(window.AndroidBridge&&AndroidBridge.sharePdf){pdfBase64().then(function(b64){AndroidBridge.sharePdf(b64,lastClosePdf.filename,lastClosePdf.txt)});return}
- var blob=makePdfBlob(lastClosePdf.lines),file=null;
- try{file=new File([blob],lastClosePdf.filename,{type:"application/pdf"})}catch(e){}
+function sharePdfFile(pdf,title){
+ if(!pdf)return;
+ if(window.AndroidBridge&&AndroidBridge.sharePdf){pdfBase64(pdf).then(function(b64){AndroidBridge.sharePdf(b64,pdf.filename,pdf.txt)});return}
+ var blob=makePdfBlob(pdf.lines),file=null;
+ try{file=new File([blob],pdf.filename,{type:"application/pdf"})}catch(e){}
  function fallback(){
-  downloadClosePdf();
+  downloadPdfFile(pdf);
   alert("Este teléfono no permite compartir el PDF directo desde la app. Se intentó descargar el archivo; luego adjúntalo en WhatsApp como documento.");
  }
  if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-  navigator.share({files:[file],title:"Cierre Mercadito Gran Piedra",text:lastClosePdf.txt})
+  navigator.share({files:[file],title:title,text:pdf.txt})
    .catch(function(e){if(!e||e.name!="AbortError")fallback()});
  }else fallback();
 }
+function downloadClosePdf(){downloadPdfFile(lastClosePdf)}
+function shareClosePdf(){sharePdfFile(lastClosePdf,"Cierre Mercadito Gran Piedra")}
 function closeDay(day,countedOverride){
  day=day||today();
  var openingEl=$("opening-"+day);
@@ -1134,7 +1136,46 @@ function invApply(pack){
  st.version=pack.version||Date.now();st.updatedAt=Date.now();st.base={};
  pack.products.forEach(function(p){st.base[p.id]=p.stock});
  if(!save())return{ok:false,msg:"No se pudo guardar la actualización en este teléfono."};
- return{ok:true,msg:"Inventario actualizado: "+merged.length+" producto(s). Tus ventas, caja, cierres y PIN no se tocaron."};
+ return{ok:true,products:merged,version:st.version,updatedAt:st.updatedAt,
+  msg:"Inventario actualizado: "+merged.length+" producto(s). Tus ventas, caja, cierres y PIN no se tocaron."};
+}
+/* ---------- PDF DE PRODUCTOS ACTUALIZADOS ---------- */
+var lastInvPdf=null;
+function buildInvPdf(products,when){
+ var list=(products||[]).slice().sort(function(a,b){
+  var ca=String(a.c||""),cb=String(b.c||"");
+  if(ca.toLowerCase()!=cb.toLowerCase())return ca.toLowerCase()<cb.toLowerCase()?-1:1;
+  return String(a.n||"").toLowerCase()<String(b.n||"").toLowerCase()?-1:1});
+ var lines=[],cats={};
+ function add(text,size,bold,gap){lines.push({t:text,s:size||11,b:!!bold,g:gap||0})}
+ add("Mercadito Gran Piedra",18,true,2);
+ add("Productos actualizados",14,true,10);
+ add("Fecha: "+fmtDate(when||Date.now()));
+ add("Productos: "+list.length,12,true,10);
+ var lastCat=null;
+ list.forEach(function(p){
+  var cat=p.c||"Sin categoría";
+  if(cat!=lastCat){lastCat=cat;add("",11,false,4);add(cat,13,true,4)}
+  cats[cat]=1;
+  add("- "+p.n+" — "+money(p.p)+(p.byWeight?"/lb":"")+" · Stock: "+fmtQ(p.stock)+" "+(p.byWeight?"lb":(p.u||"u")));
+ });
+ add("",11,false,8);
+ add("Categorías: "+Object.keys(cats).length+" · Productos: "+list.length);
+ add("Generado: "+fmtDate(Date.now()));
+ var d=new Date(when||Date.now()),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ return{filename:"productos-actualizados-gran-piedra-"+day+".pdf",lines:lines,
+  txt:"Mercadito Gran Piedra — Productos actualizados ("+list.length+" producto(s), "+fmtDate(when||Date.now())+")"};
+}
+function shareInvPdf(){sharePdfFile(lastInvPdf,"Productos actualizados Mercadito Gran Piedra")}
+function downloadInvPdf(){downloadPdfFile(lastInvPdf)}
+function showInvUpdated(msg,products,when){
+ lastInvPdf=buildInvPdf(products,when);
+ $("sheet").innerHTML="<h3>✅ Inventario Actualizado Correctamente</h3>"+
+  "<p>"+esc(msg)+"</p>"+
+  '<button class="btn block" onclick="shareInvPdf()">📲 PDF de productos actualizados</button>'+
+  '<button class="btn yellow block" onclick="downloadInvPdf()">📄 Guardar PDF de productos</button>'+
+  '<button class="btn gray block" onclick="closeModal();go(view==\'inv\'?\'inv\':\'home\')">Aceptar</button>';
+ $("modal").className="modal open";
 }
 function openInvSync(){
  var st=invSyncState();
@@ -1171,8 +1212,7 @@ function applyInvCode(){
  try{pack=invDecode($("invCodeBox").value)}catch(e){alert("Ese código no es válido. Revisa que lo pegaste completo.");return}
  var r;
  try{r=invApply(pack)}catch(e){alert("Ese código no es un inventario válido de Gran Piedra.");return}
- alert(r.msg);
- if(r.ok){closeModal();go(view=="inv"?"inv":"home")}
+ if(r.ok)showInvUpdated(r.msg,r.products,r.updatedAt);else alert(r.msg);
 }
 function fetchInvSync(){
  var st=invSyncState(),url=st.url||GP_INV_RAW;
@@ -1181,8 +1221,8 @@ function fetchInvSync(){
    if(r.status==404)throw new Error("sin-publicar");
    if(!r.ok)throw new Error(r.status);return r.text()})
   .then(function(text){
-   var r=invApply(invDecode(text));alert(r.msg);
-   if(r.ok){closeModal();go(view=="inv"?"inv":"home")}})
+   var r=invApply(invDecode(text));
+   if(r.ok)showInvUpdated(r.msg,r.products,r.updatedAt);else alert(r.msg)})
   .catch(function(e){
    alert(e&&e.message=="sin-publicar"
     ?"Todavía no hay inventario publicado: la dueña tiene que tocar primero «Actualizar inventario»."
@@ -1216,9 +1256,9 @@ function uploadInvGithub(){
    if(r.status==409||r.status==422)
     throw new Error("conflicto");
    if(!r.ok)throw new Error("put-"+r.status);
-   alert("☁️ Inventario Actualizado Correctamente ("+pack.products.length+
-    " producto(s)). La dependiente ya puede tocar «Actualizar inventario» en su teléfono.");
-   closeModal()})
+   showInvUpdated("Inventario Actualizado Correctamente ("+pack.products.length+
+    " producto(s)). La dependiente ya puede tocar «Actualizar» en su teléfono.",
+    pack.products,pack.version)})
   .catch(function(e){
    var m=e&&e.message||"";
    alert(m=="clave"
@@ -1251,7 +1291,7 @@ function vCfg(){
  '<button class="btn gray block" onclick="saveInvSyncUrl()">Guardar dirección</button>'+
  '<label>Clave de publicación (solo dueña, se guarda en este equipo)</label><input id="gpToken" type="password" placeholder="Pégala una sola vez" value="">'+
  '<button class="btn gray block" onclick="saveGpToken()">Guardar clave</button></div>'+
- '<p class="muted">Gran Piedra Gestión v1.5 · ventas y caja se guardan en este teléfono.</p>';
+ '<p class="muted">Gran Piedra Gestión v1.6 · ventas y caja se guardan en este teléfono.</p>';
 }
 function saveGpToken(){var v=$("gpToken").value.trim();try{if(v)localStorage.setItem("gpGithubToken",v);else localStorage.removeItem("gpGithubToken")}catch(e){}alert(v?"Clave guardada en este equipo. Ya puedes tocar Actualizar inventario.":"Clave borrada de este equipo.")}
 function savePins(){db.pinOwner=$("pinOwner").value||db.pinOwner;db.pinSeller=$("pinSeller").value||db.pinSeller;save();alert("PIN guardados.")}
